@@ -1,0 +1,1 @@
+// This file manages configuration settings specific to the bot.

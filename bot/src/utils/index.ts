@@ -1,0 +1,1 @@
+// This file provides utility functions used throughout the bot.

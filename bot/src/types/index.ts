@@ -1,0 +1,1 @@
+// This file will define types and interfaces specific to the bot.
