@@ -10,10 +10,14 @@ services:
     ports:
       - "3001:3001"
     environment:
-      NODE_ENV: ${NODE_ENV} # override si nécessaire
+      NODE_ENV: development
       DATABASE_URL: "${DATABASE_URL}"
+      CHOKIDAR_USEPOLLING: "true"
+      CHOKIDAR_INTERVAL: "1000"
+    command: npm run start:dev
     volumes:
-    - ./backend:/app
+      - ./backend:/app
+      - /app/node_modules
     # depends_on:
     #   - db
   # frontend:
@@ -29,5 +33,13 @@ services:
     container_name: discord-bot
     environment:
       DISCORD_TOKEN: "${DISCORD_TOKEN}"
+      NODE_ENV: development
+      CHOKIDAR_USEPOLLING: "true"
+      TS_NODE_DEV_POLL: "true"
+      TS_NODE_DEV_INTERVAL: "1000"
+    command: npm run dev
+    volumes:
+      - ./bot:/usr/src/app
+      - /usr/src/app/node_modules
     # depends_on:
       # - backend

@@ -12,6 +12,4 @@ COPY . .
 ARG NODE_ENV=development
 ENV NODE_ENV=${NODE_ENV}
 
-# EXPOSE 3000
-
-CMD ["/bin/sh", "-c", "if [ \"$NODE_ENV\" = \"production\" ]; then npm run build && node dist/index.js; else npm run dev; fi"]
+CMD ["/bin/sh", "-c", "if [ \"$NODE_ENV\" = \"production\" ]; then npm run build && node dist/main.js; else npm run dev; fi"]
