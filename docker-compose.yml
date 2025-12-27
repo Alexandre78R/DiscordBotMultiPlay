@@ -1,15 +1,21 @@
 version: "3.8"
 services:
-  # backend:
-  #   build: ./backend
-  #   container_name: bot-backend
-  #   ports:
-  #     - "3001:3001"
-  #   environment:
-  #     DATABASE_URL: "mysql://root:password@db:3306/botdb"
-  #   depends_on:
-  #     - db
-
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      args:
+        NODE_ENV: development # ou production
+    container_name: bot-backend
+    ports:
+      - "3001:3001"
+    environment:
+      NODE_ENV: ${NODE_ENV} # override si nécessaire
+      DATABASE_URL: "${DATABASE_URL}"
+    volumes:
+    - ./backend:/app
+    # depends_on:
+    #   - db
   # frontend:
   #   build: ./frontend
   #   container_name: bot-frontend
