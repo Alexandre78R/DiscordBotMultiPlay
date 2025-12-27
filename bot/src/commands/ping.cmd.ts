@@ -1,5 +1,5 @@
 import { Message } from 'discord.js';
-import { MessageCommand } from '../types/commands';
+import { MessageCommand } from '../types/messageCommand.type';
 
 export const pingCommand: MessageCommand = {
   name: 'ping',

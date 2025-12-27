@@ -1,5 +1,5 @@
 import { Client } from 'discord.js';
-import { MessageCommand } from '../types/commands';
+import { MessageCommand } from '../types/messageCommand.type';
 import fs from 'fs';
 import path from 'path';
 
