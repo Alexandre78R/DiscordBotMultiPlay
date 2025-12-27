@@ -1,7 +1,7 @@
 import { Client, GatewayIntentBits } from 'discord.js';
 import { config } from './config';
-import { handleCommands } from './commands';
-import { handleEvents } from './events';
+import { registerCommands } from './commands';
+import { registerEvents } from './events';
 
 const client = new Client({
   intents: [
@@ -17,14 +17,10 @@ const client = new Client({
   ],
 });
 
-client.on('ready', () => {
-  console.log(`Logged in as ${client.user?.tag}!`);
-  handleEvents(client);
-});
+registerEvents(client);
+registerCommands(client);
 
-client.on('messageCreate', handleCommands);
-
-const token = config.DISCORD_TOKEN;
+const token: string = config.DISCORD_TOKEN;
 if (!token) {
   console.error('DISCORD_TOKEN environment variable is not set!');
   process.exit(1);
