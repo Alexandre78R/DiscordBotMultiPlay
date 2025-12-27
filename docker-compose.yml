@@ -1,0 +1,27 @@
+version: "3.8"
+services:
+  # backend:
+  #   build: ./backend
+  #   container_name: bot-backend
+  #   ports:
+  #     - "3001:3001"
+  #   environment:
+  #     DATABASE_URL: "mysql://root:password@db:3306/botdb"
+  #   depends_on:
+  #     - db
+
+  # frontend:
+  #   build: ./frontend
+  #   container_name: bot-frontend
+  #   ports:
+  #     - "3000:3000"
+  #   depends_on:
+  #     - backend
+
+  bot:
+    build: ./bot
+    container_name: discord-bot
+    environment:
+      DISCORD_TOKEN: "${DISCORD_TOKEN}"
+    # depends_on:
+      # - backend
