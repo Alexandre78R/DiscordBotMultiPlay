@@ -2,6 +2,8 @@ import { Injectable } from '@nestjs/common';
 import { CommandHandler } from './command-handler.interface';
 import { CommandsService } from '../commands.service';
 import { CommandEntity } from '../entities/command.entity';
+import { ExecuteCommandResponseDto } from '../dto/execute-command-response.dto';
+import { ExecuteCommandDto } from '../dto/excute-command.dto';
 
 @Injectable()
 export class ListCommandsHandler implements CommandHandler {
@@ -12,11 +14,14 @@ export class ListCommandsHandler implements CommandHandler {
     description: 'List all commands',
   };
 
-  async execute(): Promise<string> {
+  async execute(dto: ExecuteCommandDto): Promise<ExecuteCommandResponseDto> {
     const commands: CommandEntity[] = this.commandsService.findAll();
 
-    return commands
-      .map(c => `• ${c.name} : ${c.description}`)
-      .join('\n');
+    return {
+      message: commands
+        .map(c => `• ${c.name} : ${c.description}`)
+        .join('\n'),
+      type: 'info',
+    };
   }
 }

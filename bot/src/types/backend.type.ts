@@ -43,6 +43,8 @@ export interface RoleInfo {
   hexColor: string;
   managed: boolean;
 }
-export interface ExecuteCommandResponse {
-  reply: string;
-}
+
+export type ExecuteCommandResponse = {
+  message: string;
+  type: 'success' | 'error' | 'warning' | 'info';
+};

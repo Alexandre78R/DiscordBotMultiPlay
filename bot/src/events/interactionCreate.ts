@@ -2,6 +2,7 @@ import { Client, Interaction, GuildMemberRoleManager, Role } from 'discord.js';
 import { backendAPI } from '../services/backendAPI';
 import { AuthorInfo } from '../types/backend.type';
 import { Command } from '../types/backend.type';
+import { replyUI } from '../utils/discordUI';
 
 export const registerInteractionCreate = (client: Client) => {
   client.on('interactionCreate', async (interaction: Interaction) => {
@@ -42,14 +43,10 @@ export const registerInteractionCreate = (client: Client) => {
         authorInfo,
       });
 
-      if (res?.reply) {
-        await interaction.reply(res.reply);
-      } else {
-        await interaction.reply({ content: 'No response.', ephemeral: true });
-      }
+      await replyUI(interaction, res);
     } catch (err) {
       console.error('Error executing command:', err);
-      await interaction.reply({ content: 'Erreur backend.', ephemeral: true });
+      await replyUI(interaction, { message: 'Erreur backend.', type: 'error' });
     }
   });
 };
