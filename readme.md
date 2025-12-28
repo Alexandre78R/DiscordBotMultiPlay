@@ -50,8 +50,11 @@ DiscordBotMultiPlay/
 │    └─ src/
 │         ├─ config/
 │         ├─ events/
-| 		├─  messageCreate.ts
+| 			├─  messageCreate.ts
+			├─  interactionCreate.ts
 │         ├─ services/
+			├─  backendAPI.ts
+			├─  registerSlashCommands.ts
 │         ├─ types/
 │         └─ utils/
 ├─ node_modules/            # racine
@@ -74,3 +77,9 @@ rm -rf backend/node_modules backend/package-lock.json
 npm install
 docker compose build --no-cache
 docker compose up
+
+# Dev/Prod via .env
+# Set COMPOSE_FILE in .env to choose the compose file:
+# - docker-compose.yml (dev)
+# - docker-compose.prod.yml (prod)
+# Then run: docker compose up --build

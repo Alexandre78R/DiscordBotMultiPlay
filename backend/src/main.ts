@@ -8,8 +8,6 @@ async function bootstrap() {
   await app.listen(PORT, '0.0.0.0');
   console.log(`Backend NestJS running on http://0.0.0.0:${PORT}`);
   console.log("app.env:", process.env.NODE_ENV);
-  console.log("watch mode:", process.env.NEST_WATCH === 'true');
-  console.log("ézsqdd, sdsdsd sddsdsd");
 
 }
 bootstrap();
