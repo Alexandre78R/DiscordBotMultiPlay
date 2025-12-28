@@ -1,17 +1,18 @@
-import { REST, Routes, SlashCommandBuilder } from 'discord.js';
+import { REST, Routes, RESTPostAPIApplicationCommandsJSONBody } from 'discord.js';
 import { backendAPI } from './backendAPI';
+import { Command } from '../types/backend.type';
 
 export const registerSlashCommands = async () => {
-  const commands = await backendAPI.getCommands();
+  const commands: Command[] = await backendAPI.getCommands();
 
-  const discordCommands = commands.map(cmd => ({
+  const discordCommands: RESTPostAPIApplicationCommandsJSONBody[] = commands.map(cmd => ({
     name: cmd.name,
     description: cmd.description,
   }));
 
-  console.log("discordCommands:", discordCommands);
+  // console.log('discordCommands:', discordCommands);
 
- const rest = new REST({ version: '10' }).setToken(process.env.DISCORD_TOKEN!);
+  const rest = new REST({ version: '10' }).setToken(process.env.DISCORD_TOKEN!);
   await rest.put(
     Routes.applicationGuildCommands(process.env.CLIENT_ID!, process.env.GUILD_ID!),
     { body: discordCommands }

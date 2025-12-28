@@ -1,23 +1,27 @@
-import { Client, Interaction, GuildMemberRoleManager } from 'discord.js';
+import { Client, Interaction, GuildMemberRoleManager, Role } from 'discord.js';
 import { backendAPI } from '../services/backendAPI';
 import { AuthorInfo } from '../types/backend.type';
+import { Command } from '../types/backend.type';
 
 export const registerInteractionCreate = (client: Client) => {
   client.on('interactionCreate', async (interaction: Interaction) => {
     if (!interaction.isChatInputCommand()) return;
 
-    const commandName = interaction.commandName;
-    const args = interaction.options.data.map(opt => opt.value?.toString() ?? '');
+    const commandName: Command['name'] = interaction.commandName;
+    const args: string[] = interaction.options.data.map(opt => opt.value?.toString() ?? '');
 
-    const roles = interaction.member && 'roles' in interaction.member && interaction.member.roles instanceof GuildMemberRoleManager
-      ? interaction.member.roles.cache.map(r => ({
-          id: r.id,
-          name: r.name,
-          color: r.color,
-          hexColor: r.hexColor,
-          managed: r.managed,
-        }))
-      : [];
+    const roles =
+      interaction.member &&
+      'roles' in interaction.member &&
+      interaction.member.roles instanceof GuildMemberRoleManager
+        ? Array.from(interaction.member.roles.cache.values()).map((role: Role) => ({
+            id: role.id,
+            name: role.name,
+            color: role.color,
+            hexColor: role.hexColor,
+            managed: role.managed,
+          }))
+        : [];
 
     const authorInfo: AuthorInfo = {
       id: interaction.user.id,
@@ -38,10 +42,13 @@ export const registerInteractionCreate = (client: Client) => {
         authorInfo,
       });
 
-      if (res?.reply) await interaction.reply(res.reply);
-      else await interaction.reply({ content: 'No response.', ephemeral: true });
+      if (res?.reply) {
+        await interaction.reply(res.reply);
+      } else {
+        await interaction.reply({ content: 'No response.', ephemeral: true });
+      }
     } catch (err) {
-      console.error(err);
+      console.error('Error executing command:', err);
       await interaction.reply({ content: 'Erreur backend.', ephemeral: true });
     }
   });
