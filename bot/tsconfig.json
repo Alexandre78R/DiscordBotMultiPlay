@@ -12,5 +12,10 @@
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
     "moduleResolution": "node"
-  }
+  },
+  "watchOptions": {
+  "watchFile": "fixedPollingInterval",
+  "watchDirectory": "fixedPollingInterval",
+  "fallbackPolling": "dynamicPriority"
+}
 }

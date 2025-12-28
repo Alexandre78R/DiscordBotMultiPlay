@@ -57,3 +57,20 @@ DiscordBotMultiPlay/
 ├─ node_modules/            # racine
 ├─ .git/
 └─ .vscode/
+
+# Fixed build backend update package isntall , update config TS etc... 
+docker compose build backend --no-cache
+docker compose up -d
+
+
+# Forcing remove dist windows
+docker-compose down
+Remove-Item -Recurse -Force .\backend\dist -ErrorAction SilentlyContinue
+docker-compose up --build
+
+# reset module dist , cache docker 
+docker compose down -v
+rm -rf backend/node_modules backend/package-lock.json
+npm install
+docker compose build --no-cache
+docker compose up

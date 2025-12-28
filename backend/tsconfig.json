@@ -1,8 +1,8 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "module": "node16",
-    "lib": ["ES2022"], 
+    "module": "CommonJS",
+    "lib": ["ES2022"],
     "outDir": "./dist",
     "rootDir": "./src",
     "strict": true,
@@ -10,8 +10,7 @@
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
     "skipLibCheck": true,
-    "moduleResolution": "node16",
-    "types": ["node"], 
+    "types": ["node"]
   },
-  "exclude": ["prisma.config.ts", "node_modules", "dist"]
+  "exclude": ["node_modules", "dist", "prisma.config.ts"]
 }

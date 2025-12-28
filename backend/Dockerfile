@@ -1,47 +1,46 @@
-# =====================
-# Étape 1 : Builder
-# =====================
-FROM node:20-alpine AS builder
+# ========================================
+# STAGE 1: Development
+# ========================================
+FROM node:18-alpine AS development
+
+WORKDIR /app
+
+# Copie uniquement package.json et package-lock.json d'abord (cache Docker)
+COPY package*.json ./
+
+# Installation de toutes les dépendances (y compris devDependencies)
+RUN npm install
+
+# ✅ Important : N'installez PAS @nestjs/cli globalement, 
+# il doit être dans devDependencies du package.json
+
+# Copie tout le reste du code
+COPY . .
+
+# Expose le port
+EXPOSE 3001
+
+# ✅ La commande par défaut (sera override par docker-compose)
+CMD ["npm", "run", "start:dev"]
+
+# ========================================
+# STAGE 2: Production (optionnel)
+# ========================================
+FROM node:18-alpine AS production
 
 WORKDIR /app
 
 COPY package*.json ./
 
-# Installer dépendances
-RUN npm install --frozen-lockfile
-
-# Installer Nest CLI globalement
-RUN npm install -g @nestjs/cli
+# En production, on installe seulement les dépendances de prod
+RUN npm ci --only=production
 
 COPY . .
 
-# Build prod pour dist
-RUN npx nest build
-
-# =====================
-# Étape 2 : Runner
-# =====================
-FROM node:20-alpine AS runner
-
-WORKDIR /app
-
-COPY --from=builder /app/package*.json ./
-COPY --from=builder /app/node_modules ./node_modules
-COPY --from=builder /app/dist ./dist
-COPY --from=builder /app/src ./src 
-
-ARG NODE_ENV=production
-ENV NODE_ENV=${NODE_ENV}
-ENV PORT=3001
+# Build de l'application
+RUN npm run build
 
 EXPOSE 3001
 
-# Installer ts-node-dev uniquement pour dev
-RUN npm install --save-dev ts-node-dev
-
-# CMD dev / prod
-CMD if [ "$NODE_ENV" = "development" ]; then \
-      npx ts-node-dev --respawn --transpile-only --ignore-watch node_modules ./src/main.ts; \
-    else \
-      node dist/main.js; \
-    fi
+# CMD ["node", "dist/main.js"]
+CMD ["npm", "run", "start:dev"]

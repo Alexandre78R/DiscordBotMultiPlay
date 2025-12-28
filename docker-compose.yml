@@ -1,45 +1,38 @@
 version: "3.8"
+
 services:
   backend:
     build:
       context: ./backend
       dockerfile: Dockerfile
-      args:
-        NODE_ENV: development # ou production
+      target: development
     container_name: bot-backend
+    working_dir: /app
+    command: npm run start:dev
     ports:
       - "3001:3001"
     environment:
       NODE_ENV: development
       DATABASE_URL: "${DATABASE_URL}"
-      CHOKIDAR_USEPOLLING: "true"
-      CHOKIDAR_INTERVAL: "1000"
-    command: npm run start:dev
     volumes:
       - ./backend:/app
       - /app/node_modules
-    # depends_on:
-    #   - db
-  # frontend:
-  #   build: ./frontend
-  #   container_name: bot-frontend
-  #   ports:
-  #     - "3000:3000"
-  #   depends_on:
-  #     - backend
+    restart: unless-stopped
 
   bot:
     build: ./bot
     container_name: discord-bot
+    working_dir: /usr/src/app
+    command: npm run dev
     environment:
       DISCORD_TOKEN: "${DISCORD_TOKEN}"
       NODE_ENV: development
       CHOKIDAR_USEPOLLING: "true"
-      TS_NODE_DEV_POLL: "true"
-      TS_NODE_DEV_INTERVAL: "1000"
-    command: npm run dev
+      CHOKIDAR_INTERVAL: "1000"
     volumes:
       - ./bot:/usr/src/app
       - /usr/src/app/node_modules
+      - /usr/src/app/dist 
     depends_on:
       - backend
+    restart: unless-stopped

@@ -1,3 +1,4 @@
+
 export interface User {
   id: string;
   name: string;
@@ -20,10 +21,28 @@ export interface Command {
 export interface ExecuteCommandPayload {
   name: string;
   args: string[];
-  userId: string;
-  guildId?: string;
+  userId: string;            // ID Discord
+  guildId?: string;          // ID serveur si message dans une guild
+  authorInfo: AuthorInfo;    // infos complètes sur l'auteur du message
 }
 
+export interface AuthorInfo {
+  id: string;
+  username: string;
+  discriminator: string;
+  tag: string;
+  bot: boolean;
+  avatarUrl: string;
+  roles?: RoleInfo[];
+}
+
+export interface RoleInfo {
+  id: string;
+  name: string;
+  color: number;
+  hexColor: string;
+  managed: boolean;
+}
 export interface ExecuteCommandResponse {
   reply: string;
 }
