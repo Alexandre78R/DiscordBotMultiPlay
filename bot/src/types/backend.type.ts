@@ -16,3 +16,14 @@ export interface Command {
   name: string;
   description: string;
 }
+
+export interface ExecuteCommandPayload {
+  name: string;
+  args: string[];
+  userId: string;
+  guildId?: string;
+}
+
+export interface ExecuteCommandResponse {
+  reply: string;
+}

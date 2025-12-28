@@ -1,5 +1,5 @@
 import axios from "axios";
-import { User, Log, Command } from "../types/backend.type";
+import { User, Log, Command, ExecuteCommandPayload, ExecuteCommandResponse } from "../types/backend.type";
 
 const API_URL = process.env.BACKEND_URL || "http://backend:3001";
 
@@ -35,5 +35,16 @@ export const backendAPI = {
   getCommands: async (): Promise<Command[]> => {
     const res = await axios.get<Command[]>(`${API_URL}/commands`);
     return res.data;
-  }
+  },
+
+  executeCommand: async (
+    payload: ExecuteCommandPayload
+  ): Promise<ExecuteCommandResponse> => {
+    const res = await axios.post<ExecuteCommandResponse>(
+        `${API_URL}/commands/execute`,
+        payload
+    );
+
+    return res.data;
+ },
 };

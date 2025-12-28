@@ -1,7 +1,7 @@
 import { Client, GatewayIntentBits } from 'discord.js';
 import { config } from './config';
-import { registerCommands } from './commands';
 import { registerEvents } from './events';
+import { registerMessageHandler } from './events/messageCreate';
 
 const client = new Client({
   intents: [
@@ -18,7 +18,7 @@ const client = new Client({
 });
 
 registerEvents(client);
-registerCommands(client);
+registerMessageHandler(client);
 
 const token: string = config.DISCORD_TOKEN;
 if (!token) {
