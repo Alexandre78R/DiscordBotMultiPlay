@@ -29,3 +29,31 @@ Docker
 backend et bot sont séparés → communiquent via le réseau Docker Compose.
 
 Ex: depuis le bot : axios.get('http://backend:3001/users').
+
+DiscordBotMultiPlay/
+├─ backend/                 # NestJS backend
+│    ├─ node_modules/
+│    ├─ prisma/             # Prisma schema / migrations
+│    └─ src/
+│         └─ modules/
+│              ├─ commands/
+|			├─ dto
+				├─ excute-command.dto.ts
+			├─ entities
+				├─ command.entity.ts
+			├─ handlers
+				├─ files commandes .....
+│              ├─ logs/
+│              └─ users/
+├─ bot/                     # Discord bot
+│    ├─ node_modules/
+│    └─ src/
+│         ├─ config/
+│         ├─ events/
+| 		├─  messageCreate.ts
+│         ├─ services/
+│         ├─ types/
+│         └─ utils/
+├─ node_modules/            # racine
+├─ .git/
+└─ .vscode/

@@ -1,43 +1,41 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Inject } from '@nestjs/common';
 import { ExecuteCommandDto } from './dto/excute-command.dto';
 import { CommandEntity } from './entities/command.entity';
-
-type CommandHandler = (dto: ExecuteCommandDto) => Promise<string>;
+import { CommandHandler } from './handlers/command-handler.interface';
 
 @Injectable()
 export class CommandsService {
-  private commands: CommandEntity[] = [
-    { name: 'ping', description: 'Replies with Pong!' },
-    { name: 'commands', description: 'List all commands' },
-  ];
+  private handlersMap = new Map<string, CommandHandler>();
 
-  private handlers: Record<string, CommandHandler> = {
-    ping: async () => 'Pong!',
-
-    commands: async () =>
-      this.commands
-        .map(c => `• ${c.name} : ${c.description}`)
-        .join('\n'),
-  };
+  constructor(
+    @Inject('COMMAND_HANDLERS') handlers: CommandHandler[],
+  ) {
+    handlers.forEach(h => this.handlersMap.set(h.meta.name, h));
+  }
 
   findAll(): CommandEntity[] {
-    return this.commands;
+    const handlerCommands: CommandEntity[] = [...this.handlersMap.values()].map(h => h.meta);
+    const builtInCommands: CommandEntity[] = [
+      { name: 'commands', description: 'List all commands' },
+    ];
+    return [...handlerCommands, ...builtInCommands];
   }
 
   async execute(dto: ExecuteCommandDto) {
-    const handler: CommandHandler = this.handlers[dto.name];
-
-    if (!handler) {
-      return { reply: 'Commande inconnue.' };
+    if (dto.name === 'commands') {
+      const commands: CommandEntity[] = this.findAll();
+      return {
+        reply: commands.map(c => `• ${c.name} : ${c.description}`).join('\n'),
+      };
     }
 
-    const reply: string = await handler(dto);
+    const handler = this.handlersMap.get(dto.name);
+    if (!handler) return { reply: 'Commande inconnue.' };
 
-    return { reply };
+    return { reply: await handler.execute(dto) };
   }
 
   create(command: CommandEntity) {
-    this.commands.push(command);
     return command;
   }
 }
