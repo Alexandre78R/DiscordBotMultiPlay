@@ -1,5 +1,5 @@
 import { REST, Routes, RESTPostAPIApplicationCommandsJSONBody } from 'discord.js';
-import { backendAPI } from './backendAPI';
+import { backendAPI } from './backendAPI.service';
 import { Command } from '../types/backend.type';
 
 export const registerSlashCommands = async () => {

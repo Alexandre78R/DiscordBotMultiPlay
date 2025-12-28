@@ -1,7 +1,7 @@
 import { Client, Message, Role } from 'discord.js';
-import { backendAPI } from '../services/backendAPI';
+import { backendAPI } from '../services/backendAPI.service';
 import { AuthorInfo } from '../types/backend.type';
-import { replyUI } from '../utils/discordUI';
+import { replyUI } from '../utils/discordUI.util';
 
 export const registerMessageHandler = (client: Client) => {
   const prefix: string = process.env.COMMAND_PREFIX ?? '!';
@@ -18,7 +18,7 @@ export const registerMessageHandler = (client: Client) => {
       .split(/\s+/);
 
     try {
-      const roles =
+      const roles: AuthorInfo['roles'] =
         message.guild && message.member
           ? message.member.roles.cache.map((role: Role) => ({
               id: role.id,

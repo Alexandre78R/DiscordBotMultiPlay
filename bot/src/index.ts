@@ -1,9 +1,9 @@
 import { Client, GatewayIntentBits } from 'discord.js';
 import { config } from './config';
 import { registerEvents } from './events';
-import { registerMessageHandler } from './events/messageCreate';
-import { registerSlashCommands } from './services/registerSlashCommands';
-import { registerInteractionCreate } from './events/interactionCreate';
+import { registerMessageHandler } from './events/messageCreate.event';
+import { registerSlashCommands } from './services/registerSlashCommands.service';
+import { registerInteractionCreate } from './events/interactionCreate.event';
 
 const client = new Client({
   intents: [

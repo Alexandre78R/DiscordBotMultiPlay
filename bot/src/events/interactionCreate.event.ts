@@ -1,8 +1,8 @@
 import { Client, Interaction, GuildMemberRoleManager, Role } from 'discord.js';
-import { backendAPI } from '../services/backendAPI';
+import { backendAPI } from '../services/backendAPI.service';
 import { AuthorInfo } from '../types/backend.type';
 import { Command } from '../types/backend.type';
-import { replyUI } from '../utils/discordUI';
+import { replyUI } from '../utils/discordUI.util';
 
 export const registerInteractionCreate = (client: Client) => {
   client.on('interactionCreate', async (interaction: Interaction) => {

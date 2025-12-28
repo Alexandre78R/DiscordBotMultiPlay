@@ -37,26 +37,36 @@ DiscordBotMultiPlay/
 │    └─ src/
 │         └─ modules/
 │              ├─ commands/
-|			├─ dto
-				├─ excute-command.dto.ts
-			├─ entities
-				├─ command.entity.ts
-			├─ handlers
-				├─ files commandes .....
-│              ├─ logs/
-│              └─ users/
+					├─ dto
+						├─ excute-command.dto.ts
+						├─ excute-command-response.dto.ts
+					├─ entities
+						├─ command.entity.ts
+					├─ handlers
+						├─ command-handler.interface.ts
+						├─ help.handler.ts
+						├─ listCommands.handler.ts
+						├─ ping.handler.ts
+			  		├─ commands.controller.ts
+					├─ commands.module.ts
+					├─ commands.service.ts
+				├─ logs/
+				└─ users/
 ├─ bot/                     # Discord bot
 │    ├─ node_modules/
 │    └─ src/
 │         ├─ config/
 │         ├─ events/
-| 			├─  messageCreate.ts
-			├─  interactionCreate.ts
+| 			├─  messageCreate.event.ts
+			├─  interactionCreate.event.ts
 │         ├─ services/
-			├─  backendAPI.ts
-			├─  registerSlashCommands.ts
+			├─  backendAPI.service.ts
+			├─  registerSlashCommands.service.ts
 │         ├─ types/
+			├─  backend.type.ts
+			├─  messageCommand.type.ts
 │         └─ utils/
+			├─  discordUI.utils.ts
 ├─ node_modules/            # racine
 ├─ .git/
 └─ .vscode/
