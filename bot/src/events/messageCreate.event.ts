@@ -3,6 +3,7 @@ import { backendAPI } from '../services/backendAPI.service';
 import { AuthorInfo, ExecuteCommandPayload } from '../types/backend.type';
 import { replyUI } from '../utils/discordUI.util';
 import { checkPermissions } from '../middlewares/permissions.middleware';
+import { checkCooldown } from '../middlewares/cooldown.middleware';
 
 export const registerMessageHandler: (client: Client) => void = (client: Client) => {
   const prefix: string = process.env.COMMAND_PREFIX ?? '!';
@@ -45,6 +46,8 @@ export const registerMessageHandler: (client: Client) => void = (client: Client)
     if (!perm.allowed) {
       return replyUI(message, { message: perm.message!, type: 'error' }, dto.name, dto.authorInfo.tag, dto.authorInfo.avatarUrl);
     }
+
+    if (!checkCooldown(dto, message, Number(process.env.COOLDOWN_SECONDS))) return; 
 
     // Execute command via backend
     try {

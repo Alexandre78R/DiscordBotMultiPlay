@@ -63,6 +63,7 @@ DiscordBotMultiPlay/
 			├─  interactionCreate.event.ts
 		  ├─ middlewares
 		  	├─  permissions.middleware.ts
+			├─  cooldown.middleware.ts
 │         ├─ services/
 			├─  backendAPI.service.ts
 			├─  registerSlashCommands.service.ts

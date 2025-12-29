@@ -3,6 +3,7 @@ import { backendAPI } from '../services/backendAPI.service';
 import { AuthorInfo, ExecuteCommandPayload } from '../types/backend.type';
 import { replyUI } from '../utils/discordUI.util';
 import { checkPermissions } from '../middlewares/permissions.middleware';
+import { checkCooldown } from '../middlewares/cooldown.middleware';
 
 export const registerInteractionCreate = (client: Client) => {
   client.on('interactionCreate', async (interaction: Interaction) => {
@@ -46,6 +47,8 @@ export const registerInteractionCreate = (client: Client) => {
     if (!perm.allowed) {
       return replyUI(interaction, { message: perm.message!, type: 'error' }, dto.name, dto.authorInfo.tag, dto.authorInfo.avatarUrl);
     }
+
+    if (!checkCooldown(dto, interaction, Number(process.env.COOLDOWN_SECONDS))) return;
 
     try {
       const res = await backendAPI.executeCommand(dto);
