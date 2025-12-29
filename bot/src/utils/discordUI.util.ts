@@ -8,10 +8,10 @@ import {
 export type UIType = 'success' | 'error' | 'warning' | 'info';
 
 const COLORS: Record<UIType, ColorResolvable> = {
-  success: 0x57F287,
-  error: 0xED4245,
-  warning: 0xFEE75C,
-  info: 0x5865F2,
+  success: 0x57f287,
+  error: 0xed4245,
+  warning: 0xfee75c,
+  info: 0x5865f2,
 };
 
 const TITLES: Record<UIType, string> = {
@@ -21,24 +21,42 @@ const TITLES: Record<UIType, string> = {
   info: 'ℹ️ Info',
 };
 
-export const createEmbed: (type: UIType, message: string) => EmbedBuilder = (type: UIType, message: string) => {
-  return new EmbedBuilder()
+export const createEmbed = (
+  type: UIType,
+  message: string,
+  commandName?: string,
+  authorTag?: string,
+  authorAvatarUrl?: string,
+): EmbedBuilder => {
+  const embed: EmbedBuilder = new EmbedBuilder()
     .setColor(COLORS[type])
     .setTitle(TITLES[type])
     .setDescription(message)
     .setTimestamp();
+
+  if (commandName && authorTag) {
+    embed.setFooter({
+      text: `Commande : ${commandName} • ${authorTag}`,
+      iconURL: authorAvatarUrl,
+    });
+  }
+
+  return embed;
 };
 
-export const replyUI: (ctx: ChatInputCommandInteraction | Message, res: { message: string; type: UIType }) => Promise<any> = async (
+export const replyUI = async (
   ctx: ChatInputCommandInteraction | Message,
   res: { message: string; type: UIType },
-) => {
-  const embed: EmbedBuilder = createEmbed(res.type, res.message);
+  commandName?: string,
+  authorTag?: string,
+  authorAvatarUrl?: string,
+): Promise<any> => {
+  const embed: EmbedBuilder = createEmbed(res.type, res.message, commandName, authorTag, authorAvatarUrl);
 
   if ('reply' in ctx && 'isChatInputCommand' in ctx) {
     return ctx.reply({
       embeds: [embed],
-      ephemeral: res.type === 'error',
+      ephemeral: res.type === 'error', // Les erreurs sont éphémères
     });
   }
 

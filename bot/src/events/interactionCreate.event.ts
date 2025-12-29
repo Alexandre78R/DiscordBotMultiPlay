@@ -1,17 +1,17 @@
 import { Client, Interaction, GuildMemberRoleManager, Role } from 'discord.js';
 import { backendAPI } from '../services/backendAPI.service';
-import { AuthorInfo } from '../types/backend.type';
-import { Command } from '../types/backend.type';
+import { AuthorInfo, ExecuteCommandPayload } from '../types/backend.type';
 import { replyUI } from '../utils/discordUI.util';
+import { checkPermissions } from '../middlewares/permissions.middleware';
 
 export const registerInteractionCreate = (client: Client) => {
   client.on('interactionCreate', async (interaction: Interaction) => {
     if (!interaction.isChatInputCommand()) return;
 
-    const commandName: Command['name'] = interaction.commandName;
+    const commandName: string = interaction.commandName;
     const args: string[] = interaction.options.data.map(opt => opt.value?.toString() ?? '');
 
-    const roles =
+    const roles: AuthorInfo['roles'] =
       interaction.member &&
       'roles' in interaction.member &&
       interaction.member.roles instanceof GuildMemberRoleManager
@@ -34,19 +34,27 @@ export const registerInteractionCreate = (client: Client) => {
       roles,
     };
 
-    try {
-      const res = await backendAPI.executeCommand({
-        name: commandName,
-        args,
-        userId: interaction.user.id,
-        guildId: interaction.guild?.id,
-        authorInfo,
-      });
+    const dto: ExecuteCommandPayload = {
+      name: commandName,
+      args,
+      userId: interaction.user.id,
+      guildId: interaction.guild?.id,
+      authorInfo,
+    };
 
-      await replyUI(interaction, res);
+    const perm = checkPermissions(dto, { strict: true });
+    if (!perm.allowed) {
+      return replyUI(interaction, { message: perm.message!, type: 'error' }, dto.name, dto.authorInfo.tag, dto.authorInfo.avatarUrl);
+    }
+
+    try {
+      const res = await backendAPI.executeCommand(dto);
+      if (res?.message) {
+        return replyUI(interaction, res, dto.name, dto.authorInfo.tag, dto.authorInfo.avatarUrl);
+      }
     } catch (err) {
-      console.error('Error executing command:', err);
-      await replyUI(interaction, { message: 'Erreur backend.', type: 'error' });
+      console.error(err);
+      replyUI(interaction, { message: 'Erreur backend.', type: 'error' }, dto.name, dto.authorInfo.tag, dto.authorInfo.avatarUrl);
     }
   });
 };

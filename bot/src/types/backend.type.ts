@@ -48,3 +48,5 @@ export type ExecuteCommandResponse = {
   message: string;
   type: 'success' | 'error' | 'warning' | 'info';
 };
+
+export type RoleCategory = 'admin' | 'mod' | 'member' | 'unknown' | 'everyone';

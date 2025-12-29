@@ -56,9 +56,13 @@ DiscordBotMultiPlay/
 │    ├─ node_modules/
 │    └─ src/
 │         ├─ config/
+			├─ command-permissions.config.ts
+			├─ roles.config.ts
 │         ├─ events/
 | 			├─  messageCreate.event.ts
 			├─  interactionCreate.event.ts
+		  ├─ middlewares
+		  	├─  permissions.middleware.ts
 │         ├─ services/
 			├─  backendAPI.service.ts
 			├─  registerSlashCommands.service.ts
