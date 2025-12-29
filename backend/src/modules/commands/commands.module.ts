@@ -1,25 +1,30 @@
-import { Module } from '@nestjs/common';
+import { Module, Type } from '@nestjs/common';
 import { CommandsController } from './commands.controller';
 import { CommandsService } from './commands.service';
+import * as fs from 'fs';
+import * as path from 'path';
+import { CommandHandler } from './handlers/command-handler.interface';
 
-import { PingHandler } from './handlers/ping.handler';
-import { HelpHandler } from './handlers/help.handler';
+const loadCommandHandlers: () => Type<CommandHandler>[] = (): Type<CommandHandler>[] => {
+  const handlersDir: string = path.join(__dirname, 'handlers');
+  if (!fs.existsSync(handlersDir)) return [];
 
-const handlers = [
-  PingHandler,
-  HelpHandler,
-  CommandsService,
-];
+  return fs.readdirSync(handlersDir)
+    .filter(file => file.endsWith('.handler.ts') || file.endsWith('.handler.js'))
+    .map(file => {
+      const handlerModule = require(path.join(handlersDir, file));
+      return handlerModule.default || Object.values(handlerModule)[0];
+    });
+}
+
+const COMMAND_HANDLERS: Type<CommandHandler>[] = loadCommandHandlers();
 
 @Module({
   controllers: [CommandsController],
   providers: [
-    ...handlers,
-    {
-      provide: 'COMMAND_HANDLERS',
-      useFactory: (ping: PingHandler, help: HelpHandler) => [ping, help],
-      inject: [PingHandler, HelpHandler],
-    },
+    CommandsService,
+    ...COMMAND_HANDLERS,
   ],
+  exports: [CommandsService, ...COMMAND_HANDLERS],
 })
 export class CommandsModule {}
