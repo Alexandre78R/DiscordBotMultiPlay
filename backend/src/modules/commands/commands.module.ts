@@ -4,6 +4,7 @@ import { CommandsService } from './commands.service';
 import * as fs from 'fs';
 import * as path from 'path';
 import { CommandHandler } from './handlers/command-handler.interface';
+import { LoggerService } from '../../common/logger/logger.service';
 
 const loadCommandHandlers: () => Type<CommandHandler>[] = (): Type<CommandHandler>[] => {
   const handlersDir: string = path.join(__dirname, 'handlers');
@@ -24,6 +25,7 @@ const COMMAND_HANDLERS: Type<CommandHandler>[] = loadCommandHandlers();
   providers: [
     CommandsService,
     ...COMMAND_HANDLERS,
+    LoggerService,
   ],
   exports: [CommandsService, ...COMMAND_HANDLERS],
 })
