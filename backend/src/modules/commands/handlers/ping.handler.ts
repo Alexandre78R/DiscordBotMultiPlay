@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { CommandHandler } from './command-handler.interface';
+import { CommandHandler, TranslateFn } from './command-handler.interface';
 import { ExecuteCommandDto } from '../dto/excute-command.dto';
 import { ExecuteCommandResponseDto } from '../dto/execute-command-response.dto';
 
@@ -7,12 +7,12 @@ import { ExecuteCommandResponseDto } from '../dto/execute-command-response.dto';
 export class PingHandler implements CommandHandler {
   meta = {
     name: 'ping',
-    description: 'Replies with Pong!',
+    description: 'Ping command',
   };
 
-  async execute(dto : ExecuteCommandDto): Promise<ExecuteCommandResponseDto> {
+  async execute(dto: ExecuteCommandDto, t: TranslateFn): Promise<ExecuteCommandResponseDto> {
     return {
-      message: '🏓 Pong!',
+      message: t('ping.reply'),
       type: 'success',
     };
   }

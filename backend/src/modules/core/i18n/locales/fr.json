@@ -1,0 +1,23 @@
+{
+  "common": {
+    "error": "Une erreur est survenue",
+    "success": "Succès"
+  },
+
+  "errors": {
+    "unknown_command": "Commande inconnue.",
+    "execution_failed": "Erreur lors de l’exécution de la commande."
+  },
+
+  "commands": {
+    "list_title": "📚 Commandes disponibles :"
+  },
+
+  "ping": {
+    "reply": "🏓 Pong !"
+  },
+
+  "help": {
+    "message": "📚 Commandes disponibles :\n• /help\n• /ping"
+  }
+}

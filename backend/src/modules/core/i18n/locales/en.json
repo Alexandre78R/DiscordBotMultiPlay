@@ -1,0 +1,23 @@
+{
+  "common": {
+    "error": "An error occurred",
+    "success": "Success"
+  },
+
+  "errors": {
+    "unknown_command": "Unknown command.",
+    "execution_failed": "Error while executing the command."
+  },
+
+  "commands": {
+    "list_title": "📚 Available commands:"
+  },
+
+  "ping": {
+    "reply": "🏓 Pong!"
+  },
+
+  "help": {
+    "message": "📚 Available commands:\n• /help\n• /ping"
+  }
+}

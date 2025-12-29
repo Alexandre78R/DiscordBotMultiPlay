@@ -2,6 +2,8 @@ import { ExecuteCommandPayload, AuthorInfo } from '../types/backend.type';
 import { replyUI } from '../utils/discordUI.util';
 import { Roles } from '../config/roles.config';
 import { ChatInputCommandInteraction, Message } from 'discord.js';
+import { tBot } from '../utils/tBot';
+import { BotLang } from '../config/bot-locales';
 
 type CooldownMap = Map<string, number>; // key = userId:commandName, value = timestamp
 
@@ -13,7 +15,8 @@ const DEFAULT_COOLDOWN: number = process.env.COOLDOWN_SECONDS ? Number(process.e
 export const checkCooldown = (
   dto: ExecuteCommandPayload,
   ctx: ChatInputCommandInteraction | Message,
-  cooldownSeconds = DEFAULT_COOLDOWN
+  cooldownSeconds = DEFAULT_COOLDOWN,
+  lang: BotLang = 'en',
 ): boolean => {
   const { userId, name, authorInfo }: ExecuteCommandPayload = dto;
 
@@ -35,7 +38,10 @@ export const checkCooldown = (
     // Cooldown actif
     replyUI(
       ctx,
-      { message: `⏱️ Veuillez patienter ${remaining}s avant de réutiliser la commande **${name}**.`, type: 'warning' },
+      { 
+        message: tBot(lang, 'COOLDOWN', { remaining, name }),
+        type: 'warning' 
+      },
       name,
       authorInfo.tag,
       authorInfo.avatarUrl

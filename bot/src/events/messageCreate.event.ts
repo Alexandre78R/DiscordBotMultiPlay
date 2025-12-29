@@ -4,17 +4,32 @@ import { AuthorInfo, ExecuteCommandPayload } from '../types/backend.type';
 import { replyUI } from '../utils/discordUI.util';
 import { checkPermissions } from '../middlewares/permissions.middleware';
 import { checkCooldown } from '../middlewares/cooldown.middleware';
+import { BotLang } from '../config/bot-locales';
+import { tBot } from '../utils/tBot';
 
-export const registerMessageHandler: (client: Client) => void = (client: Client) => {
+export const registerMessageHandler = (client: Client): void => {
   const prefix: string = process.env.COMMAND_PREFIX ?? '!';
 
   client.on('messageCreate', async (message: Message) => {
     if (message.author.bot) return;
     if (!message.content.startsWith(prefix)) return;
 
-    const [name, ...args] = message.content.slice(prefix.length).trim().split(/\s+/);
+    const [name, ...rawArgs] = message.content
+      .slice(prefix.length)
+      .trim()
+      .split(/\s+/);
 
-    // Build AuthorInfo
+    // ✅ LANG = arg0
+    const possibleLang = rawArgs[0] as BotLang;
+    const lang: BotLang =
+      possibleLang === 'fr' || possibleLang === 'en'
+        ? possibleLang
+        : 'en';
+
+    // remove lang from args if valid
+    const args = lang === rawArgs[0] ? rawArgs.slice(1) : rawArgs;
+
+    // ✅ Build AuthorInfo
     const authorInfo: AuthorInfo = {
       id: message.author.id,
       username: message.author.username,
@@ -39,25 +54,53 @@ export const registerMessageHandler: (client: Client) => void = (client: Client)
       userId: message.author.id,
       guildId: message.guild?.id,
       authorInfo,
+      lang, // ✅ IMPORTANT
     };
 
-    // Middleware permissions
-    const perm = checkPermissions(dto);
+    // ✅ PERMISSIONS
+    const perm = checkPermissions(dto, { strict: true }, lang);
+
     if (!perm.allowed) {
-      return replyUI(message, { message: perm.message!, type: 'error' }, dto.name, dto.authorInfo.tag, dto.authorInfo.avatarUrl);
+      return replyUI(
+        message,
+        { message: perm.message!, type: 'error' },
+        dto.name,
+        dto.authorInfo.tag,
+        dto.authorInfo.avatarUrl
+      );
     }
 
-    if (!checkCooldown(dto, message, Number(process.env.COOLDOWN_SECONDS))) return; 
+    // ✅ COOLDOWN
+    if (!checkCooldown(dto, message, Number(process.env.COOLDOWN_SECONDS), lang)) {
+      return;
+    }
 
-    // Execute command via backend
+    // ✅ BACKEND CALL
     try {
       const res = await backendAPI.executeCommand(dto);
+
       if (res?.message) {
-        return replyUI(message, res, dto.name, dto.authorInfo.tag, dto.authorInfo.avatarUrl);
+        return replyUI(
+          message,
+          res,
+          dto.name,
+          dto.authorInfo.tag,
+          dto.authorInfo.avatarUrl
+        );
       }
     } catch (err) {
       console.error(err);
-      replyUI(message, { message: 'Erreur backend.', type: 'error' }, dto.name, dto.authorInfo.tag, dto.authorInfo.avatarUrl);
+
+      return replyUI(
+        message,
+        {
+          message: tBot(lang, 'BACKEND_DOWN'),
+          type: 'error',
+        },
+        dto.name,
+        dto.authorInfo.tag,
+        dto.authorInfo.avatarUrl
+      );
     }
   });
 };

@@ -4,12 +4,17 @@ import { AuthorInfo, ExecuteCommandPayload } from '../types/backend.type';
 import { replyUI } from '../utils/discordUI.util';
 import { checkPermissions } from '../middlewares/permissions.middleware';
 import { checkCooldown } from '../middlewares/cooldown.middleware';
+import { BotLang } from '../config/bot-locales';
+import { tBot } from '../utils/tBot';
 
 export const registerInteractionCreate = (client: Client) => {
   client.on('interactionCreate', async (interaction: Interaction) => {
     if (!interaction.isChatInputCommand()) return;
 
     const commandName: string = interaction.commandName;
+
+    const lang = (interaction.options.getString('lang') ?? 'en') as BotLang;
+
     const args: string[] = interaction.options.data.map(opt => opt.value?.toString() ?? '');
 
     const roles: AuthorInfo['roles'] =
@@ -41,23 +46,45 @@ export const registerInteractionCreate = (client: Client) => {
       userId: interaction.user.id,
       guildId: interaction.guild?.id,
       authorInfo,
+      lang, 
     };
 
-    const perm = checkPermissions(dto, { strict: true });
+    const perm = checkPermissions(dto, { strict: true }, lang);
     if (!perm.allowed) {
-      return replyUI(interaction, { message: perm.message!, type: 'error' }, dto.name, dto.authorInfo.tag, dto.authorInfo.avatarUrl);
+      return replyUI(
+        interaction,
+        { message: perm.message!, type: 'error' },
+        dto.name,
+        dto.authorInfo.tag,
+        dto.authorInfo.avatarUrl
+      );
     }
 
-    if (!checkCooldown(dto, interaction, Number(process.env.COOLDOWN_SECONDS))) return;
+    if (!checkCooldown(dto, interaction, Number(process.env.COOLDOWN_SECONDS), lang)) return;
 
     try {
       const res = await backendAPI.executeCommand(dto);
       if (res?.message) {
-        return replyUI(interaction, res, dto.name, dto.authorInfo.tag, dto.authorInfo.avatarUrl);
+        return replyUI(
+          interaction,
+          res,
+          dto.name,
+          dto.authorInfo.tag,
+          dto.authorInfo.avatarUrl
+        );
       }
     } catch (err) {
       console.error(err);
-      replyUI(interaction, { message: 'Erreur backend.', type: 'error' }, dto.name, dto.authorInfo.tag, dto.authorInfo.avatarUrl);
+      return replyUI(
+        interaction,
+        {
+          message: tBot(lang, 'BACKEND_DOWN'),
+          type: 'error',
+        },
+        dto.name,
+        dto.authorInfo.tag,
+        dto.authorInfo.avatarUrl
+      );
     }
   });
 };

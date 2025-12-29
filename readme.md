@@ -37,6 +37,14 @@ DiscordBotMultiPlay/
 │    └─ src/
 │         └─ modules/
 │              ├─ commands/
+		       └─ core/
+		         └─ i18n/
+		              ├─ i18n.module.ts
+		              ├─ i18n.service.ts
+		              ├─ types.ts
+		              └─ locales/
+		                   ├─ en.json
+		                   └─ fr.json
 					├─ dto
 						├─ excute-command.dto.ts
 						├─ excute-command-response.dto.ts
@@ -58,6 +66,7 @@ DiscordBotMultiPlay/
 │         ├─ config/
 			├─ command-permissions.config.ts
 			├─ roles.config.ts
+			├─ bot-locales.ts
 │         ├─ events/
 | 			├─  messageCreate.event.ts
 			├─  interactionCreate.event.ts
@@ -72,6 +81,7 @@ DiscordBotMultiPlay/
 			├─  messageCommand.type.ts
 │         └─ utils/
 			├─  discordUI.utils.ts
+			├─  tBot.ts
 ├─ node_modules/            # racine
 ├─ .git/
 └─ .vscode/

@@ -12,10 +12,10 @@ export class CommandsController {
     return this.service.findAll();
   }
 
-  @Post()
-  create(@Body() command: CommandEntity) {
-    return this.service.create(command);
-  }
+  // @Post()
+  // create(@Body() command: CommandEntity) {
+  //   return this.service.create(command);
+  // }
 
   @Post('execute')
   execute(@Body() dto: ExecuteCommandDto) {

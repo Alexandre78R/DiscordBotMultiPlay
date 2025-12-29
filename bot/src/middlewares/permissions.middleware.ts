@@ -1,13 +1,15 @@
 import { ExecuteCommandPayload, RoleInfo } from '../types/backend.type';
 import { Roles } from '../config/roles.config';
 import { CommandRoles } from '../config/command-permissions.config';
+import { BotLang } from '../config/bot-locales';
+import { tBot } from '../utils/tBot';
 
 type RoleCategory = 'admin' | 'mod' | 'member' | 'unknown' | 'everyone';
 
 /**
  * Middleware qui vérifie si un utilisateur peut exécuter une commande
  */
-export function checkPermissions(dto: ExecuteCommandPayload, options?: { strict?: boolean }) {
+export function checkPermissions(dto: ExecuteCommandPayload, options?: { strict?: boolean }, lang: BotLang = 'en') {
   const allowedRoles: RoleCategory[] = CommandRoles[dto.name] ?? ['everyone'];
   const strict: boolean = options?.strict ?? false;
 
@@ -23,7 +25,7 @@ export function checkPermissions(dto: ExecuteCommandPayload, options?: { strict?
   if (!allowed) {
     return {
       allowed: false,
-      message: "❌ Vous n'avez pas la permission d'utiliser cette commande.",
+      message: tBot(lang, 'PERMISSION_DENIED'),
     };
   }
 

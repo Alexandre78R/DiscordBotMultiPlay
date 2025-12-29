@@ -24,6 +24,7 @@ export interface ExecuteCommandPayload {
   userId: string;            // ID Discord
   guildId?: string;          // ID serveur si message dans une guild
   authorInfo: AuthorInfo;    // infos complètes sur l'auteur du message
+  lang?: string;            // langue préférée (ex: 'en', 'fr')
 }
 
 export interface AuthorInfo {

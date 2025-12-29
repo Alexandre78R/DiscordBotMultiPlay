@@ -7,6 +7,7 @@ import { CommandEntity } from './entities/command.entity';
 import * as path from 'path';
 import * as fs from 'fs';
 import { LoggerService } from '../../common/logger/logger.service';
+import { I18nService, Lang } from '../core/i18n/i18n.service';
 
 @Injectable()
 export class CommandsService implements OnModuleInit {
@@ -17,13 +18,15 @@ export class CommandsService implements OnModuleInit {
   constructor(
     private readonly moduleRef: ModuleRef,
     private readonly logger: LoggerService,
+    private readonly i18n: I18nService,
   ) {}
 
   onModuleInit() {
-    const handlersDir = path.join(__dirname, 'handlers');
+    const handlersDir: string = path.join(__dirname, 'handlers');
     if (!fs.existsSync(handlersDir)) return;
 
-    this.handlersClasses = fs.readdirSync(handlersDir)
+    this.handlersClasses = fs
+      .readdirSync(handlersDir)
       .filter(file => file.endsWith('.handler.ts') || file.endsWith('.handler.js'))
       .map(file => {
         const handlerModule = require(path.join(handlersDir, file));
@@ -32,6 +35,7 @@ export class CommandsService implements OnModuleInit {
 
     this.handlersClasses.forEach(cls => {
       const instance = this.moduleRef.get<CommandHandler>(cls, { strict: false });
+
       if (instance) {
         this.handlersMap.set(instance.meta.name, instance);
         this.commandCounter.set(instance.meta.name, 0);
@@ -42,40 +46,48 @@ export class CommandsService implements OnModuleInit {
   }
 
   findAll(): CommandEntity[] {
-    const handlerCommands: CommandEntity[] = [...this.handlersMap.values()].map(h => h.meta);
-    const builtInCommands: CommandEntity[] = [{ name: 'commands', description: 'List all commands' }];
-    return [...handlerCommands, ...builtInCommands];
+    return [...this.handlersMap.values()].map(h => h.meta);
   }
 
   async execute(dto: ExecuteCommandDto): Promise<ExecuteCommandResponseDto> {
-    if (dto.name === 'commands') {
-      const commands: CommandEntity[] = this.findAll();
-      this.logger.log(`Executed built-in "commands" command by ${dto.userId}`);
-      return {
-        message: commands.map(c => `• ${c.name} : ${c.description}`).join('\n'),
-        type: 'info',
-      };
+    const supportedLangs: Lang[] = ['fr', 'en'];
+
+    let lang: Lang = 'en';
+
+    const args: string[] = [...dto.args];
+
+    // 🔹 Priorité 1 : dto.lang (slash command)
+    if (dto.lang && supportedLangs.includes(dto.lang)) {
+      lang = dto.lang;
+    } 
+    // 🔹 Priorité 2 : premier arg (prefix command)
+    else if (args.length > 0 && supportedLangs.includes(args[0] as Lang)) {
+      lang = args.shift() as Lang;
     }
 
-    const handler = this.handlersMap.get(dto.name);
+    const t: (key: string, vars?: Record<string, string | number>) => string = (key: string, vars?: Record<string, string | number>) =>
+      this.i18n.t(key, lang, vars);
+
+    const handler: CommandHandler | undefined = this.handlersMap.get(dto.name);
 
     if (!handler) {
-      this.logger.warn(`Unknown command attempted: ${dto.name} by user ${dto.userId}`);
-      return { message: 'Commande inconnue.', type: 'error' };
+      return {
+        message: t('errors.unknown_command'),
+        type: 'error',
+      };
     }
 
     this.commandCounter.set(dto.name, (this.commandCounter.get(dto.name) || 0) + 1);
 
-
-    // console.log("this.commandCounter.entries()", Array.from(this.commandCounter.entries()));
-
     try {
-      this.logger.log(`Executing command "${dto.name}" by user ${dto.userId}`);
-      const result = await handler.execute(dto);
-      return result;
+      return await handler.execute(dto, t);
     } catch (err) {
       this.logger.error(`Error executing command "${dto.name}": ${JSON.stringify(err)}`);
-      return { message: 'Erreur lors de l’exécution de la commande.', type: 'error' };
+
+      return {
+        message: t('errors.execution_failed'),
+        type: 'error',
+      };
     }
   }
 

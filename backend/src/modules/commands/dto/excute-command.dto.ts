@@ -1,4 +1,4 @@
-import { IsString, IsArray, IsOptional, ValidateNested } from 'class-validator';
+import { IsString, IsArray, IsOptional, ValidateNested, IsIn } from 'class-validator';
 import { Type } from 'class-transformer';
 
 export class AuthorRoleDto {
@@ -63,4 +63,8 @@ export class ExecuteCommandDto {
   @ValidateNested()
   @Type(() => AuthorInfoDto)
   authorInfo!: AuthorInfoDto;
+
+  @IsOptional()
+  @IsString()
+  lang?: 'fr' | 'en';
 }
