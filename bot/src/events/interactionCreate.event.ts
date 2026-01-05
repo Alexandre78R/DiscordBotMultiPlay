@@ -1,43 +1,40 @@
 import { Client, Interaction, GuildMemberRoleManager, Role } from 'discord.js';
-import { backendAPI } from '../services/backendAPI.service';
-import { AuthorInfo, ExecuteCommandPayload } from '../types/backend.type';
+import { usersAPI, commandsAPI } from '../services';
+import { AuthorInfo, ExecuteCommandPayload } from '../types/commands.type';
 import { replyUI } from '../utils/discordUI.util';
+import { sendPaginatedEmbed } from '../utils/pagination.util';
 import { checkPermissions } from '../middlewares/permissions.middleware';
 import { checkCooldown } from '../middlewares/cooldown.middleware';
 import { BotLang } from '../config/bot-locales';
 import { tBot } from '../utils/tBot';
+import { paginatedCommands } from '../utils/paginatedCommands.util';
 
 export const registerInteractionCreate = (client: Client) => {
   client.on('interactionCreate', async (interaction: Interaction) => {
     if (!interaction.isChatInputCommand()) return;
 
-    const commandName: string = interaction.commandName;
-
-    const lang = (interaction.options.getString('lang') ?? 'en') as BotLang;
-
+    const commandName = interaction.commandName;
+    const lang: BotLang = (interaction.options.getString('lang') ?? 'en') as BotLang;
     const args: string[] = interaction.options.data.map(opt => opt.value?.toString() ?? '');
 
-    const userDiscordId: string = interaction.user.id;
-    const discordTag: string = interaction.user.discriminator === '0'
-    ? interaction.user.username // pas de tag, juste le username
-    : `${interaction.user.username}#${interaction.user.discriminator}`;
+    const discordTag =
+      interaction.user.discriminator === '0'
+        ? interaction.user.username
+        : `${interaction.user.username}#${interaction.user.discriminator}`;
 
-    console.log("user", interaction.user);
-    
-    console.log(`Received interaction for command: ${commandName} from user: ${discordTag} (${userDiscordId}) with args: ${args.join(', ')} and lang: ${lang}`);
-    await backendAPI.findOrCreateUser(userDiscordId, discordTag);
-    
+    await usersAPI.findOrCreateUser(interaction.user.id, discordTag);
+
     const roles: AuthorInfo['roles'] =
-      interaction.member &&
-      'roles' in interaction.member &&
-      interaction.member.roles instanceof GuildMemberRoleManager
-        ? Array.from(interaction.member.roles.cache.values()).map((role: Role) => ({
-            id: role.id,
-            name: role.name,
-            color: role.color,
-            hexColor: role.hexColor,
-            managed: role.managed,
-          }))
+      interaction.member && 'roles' in interaction.member
+        ? interaction.member.roles instanceof GuildMemberRoleManager
+          ? Array.from(interaction.member.roles.cache.values()).map((role: Role) => ({
+              id: role.id,
+              name: role.name,
+              color: role.color,
+              hexColor: role.hexColor,
+              managed: role.managed,
+            }))
+          : []
         : [];
 
     const authorInfo: AuthorInfo = {
@@ -56,44 +53,41 @@ export const registerInteractionCreate = (client: Client) => {
       userId: interaction.user.id,
       guildId: interaction.guild?.id,
       authorInfo,
-      lang, 
+      lang,
     };
 
     const perm = checkPermissions(dto, { strict: true }, lang);
     if (!perm.allowed) {
-      return replyUI(
-        interaction,
-        { message: perm.message!, type: 'error' },
-        dto.name,
-        dto.authorInfo.tag,
-        dto.authorInfo.avatarUrl
-      );
+      return replyUI(interaction, { message: perm.message!, type: 'error' }, lang, commandName, discordTag, authorInfo.avatarUrl);
     }
 
     if (!checkCooldown(dto, interaction, Number(process.env.COOLDOWN_SECONDS), lang)) return;
 
     try {
-      const res = await backendAPI.executeCommand(dto);
-      if (res?.message) {
-        return replyUI(
+      const handler: typeof paginatedCommands[string] = paginatedCommands[commandName];
+      if (handler) {
+        return sendPaginatedEmbed(
           interaction,
-          res,
-          dto.name,
-          dto.authorInfo.tag,
-          dto.authorInfo.avatarUrl
+          async (page) => handler.fetchPage(page, args),
+          handler.renderLine,
+          tBot(lang, handler.titleKey),
+          lang
         );
+      }
+
+      const res = await commandsAPI.executeCommand(dto);
+      if (res?.message) {
+        return replyUI(interaction, res, lang, commandName, discordTag, authorInfo.avatarUrl);
       }
     } catch (err) {
       console.error(err);
       return replyUI(
         interaction,
-        {
-          message: tBot(lang, 'BACKEND_DOWN'),
-          type: 'error',
-        },
-        dto.name,
-        dto.authorInfo.tag,
-        dto.authorInfo.avatarUrl
+        { message: tBot(lang, 'BACKEND_DOWN'), type: 'error' },
+        lang,
+        commandName,
+        discordTag,
+        authorInfo.avatarUrl
       );
     }
   });

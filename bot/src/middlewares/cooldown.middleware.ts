@@ -1,4 +1,4 @@
-import { ExecuteCommandPayload, AuthorInfo } from '../types/backend.type';
+import { ExecuteCommandPayload, AuthorInfo } from '../types/commands.type';
 import { replyUI } from '../utils/discordUI.util';
 import { Roles } from '../config/roles.config';
 import { ChatInputCommandInteraction, Message } from 'discord.js';
@@ -42,6 +42,7 @@ export const checkCooldown = (
         message: tBot(lang, 'COOLDOWN', { remaining, name }),
         type: 'warning' 
       },
+      lang,
       name,
       authorInfo.tag,
       authorInfo.avatarUrl

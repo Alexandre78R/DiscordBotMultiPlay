@@ -74,13 +74,22 @@ DiscordBotMultiPlay/
 		  	├─  permissions.middleware.ts
 			├─  cooldown.middleware.ts
 │         ├─ services/
-			├─  backendAPI.service.ts
+			├─  index.ts
+			├─  commands.service.ts
+			├─  users.service.ts
 			├─  registerSlashCommands.service.ts
 │         ├─ types/
-			├─  backend.type.ts
+			├─  index.ts
+			├─  commands.type.ts
+			├─  users.type.ts
+			├─  roles.type.ts
+			├─  pagination.type.ts
 			├─  messageCommand.type.ts
 │         └─ utils/
 			├─  discordUI.utils.ts
+			├─  discordTarget.util.ts
+			├─  paginatedCommands.util.ts
+			├─  pagination.util.ts
 			├─  tBot.ts
 ├─ node_modules/            # racine
 ├─ .git/

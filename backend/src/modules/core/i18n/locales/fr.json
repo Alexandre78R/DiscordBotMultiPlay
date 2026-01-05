@@ -23,6 +23,7 @@
   "users": {
     "not_found": "Utilisateur avec l'ID {id} introuvable",
     "not_found_tag": "Utilisateur avec le tag {tag} introuvable",
+    "listed": "{count} utilisateur(s) listé(s)",
     "creation_failed": "Impossible de créer l'utilisateur avec l'ID Discord {discordId}"
   }
 }

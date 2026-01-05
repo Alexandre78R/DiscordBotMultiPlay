@@ -5,6 +5,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { CommandHandler } from './handlers/command-handler.interface';
 import { LoggerService } from '../../common/logger/logger.service';
+import { UsersModule } from '../users/users.modules';
 
 const loadCommandHandlers: () => Type<CommandHandler>[] = (): Type<CommandHandler>[] => {
   const handlersDir: string = path.join(__dirname, 'handlers');
@@ -21,6 +22,7 @@ const loadCommandHandlers: () => Type<CommandHandler>[] = (): Type<CommandHandle
 const COMMAND_HANDLERS: Type<CommandHandler>[] = loadCommandHandlers();
 
 @Module({
+  imports: [UsersModule],
   controllers: [CommandsController],
   providers: [
     CommandsService,

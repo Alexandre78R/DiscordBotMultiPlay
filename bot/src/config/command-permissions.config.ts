@@ -1,4 +1,4 @@
-import { RoleCategory } from '../types/backend.type';
+import { RoleCategory } from '../types/roles.type';
 
 export const CommandRoles: Record<string, RoleCategory[]> = {
   ping: process.env.ROLE_PING?.split(',').map(r => r.trim()) as RoleCategory[] ?? ['member', 'mod', 'admin'],

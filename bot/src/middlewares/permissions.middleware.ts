@@ -1,4 +1,4 @@
-import { ExecuteCommandPayload, RoleInfo } from '../types/backend.type';
+import { ExecuteCommandPayload, RoleInfo } from '../types/commands.type';
 import { Roles } from '../config/roles.config';
 import { CommandRoles } from '../config/command-permissions.config';
 import { BotLang } from '../config/bot-locales';

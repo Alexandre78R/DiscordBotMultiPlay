@@ -24,6 +24,7 @@
   "users": {
     "not_found": "User with ID {id} not found",
     "not_found_tag": "User with tag {tag} not found",
+    "listed": "{count} user(s) listed",
     "creation_failed": "Failed to create user with Discord ID {discordId}"
   }
 }

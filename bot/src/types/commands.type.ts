@@ -1,9 +1,4 @@
-
-export interface User {
-  id: string;
-  name: string;
-  email?: string;
-}
+import { Paginated } from './pagination.type';
 
 export interface Log {
   id: number;
@@ -50,4 +45,6 @@ export type ExecuteCommandResponse = {
   type: 'success' | 'error' | 'warning' | 'info';
 };
 
-export type RoleCategory = 'admin' | 'mod' | 'member' | 'unknown' | 'everyone';
+export interface ExecuteCommandPaginatedResponse<T> extends ExecuteCommandResponse {
+  paginated: Paginated<T>;
+}

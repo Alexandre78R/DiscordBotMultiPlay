@@ -4,9 +4,8 @@ import {
   RESTPostAPIApplicationCommandsJSONBody,
   ApplicationCommandOptionType,
 } from 'discord.js';
-
-import { backendAPI } from './backendAPI.service';
-import { Command } from '../types/backend.type';
+import { commandsAPI } from './commands.service';
+import { Command } from '../types/commands.type';
 
 const buildLangOption = () => ({
   name: 'lang',
@@ -28,7 +27,7 @@ const buildDiscordCommand = (
 });
 
 export const registerSlashCommands = async () => {
-  const commands: Command[] = await backendAPI.getCommands();
+  const commands: Command[] = await commandsAPI.getCommands();
 
   const discordCommands: RESTPostAPIApplicationCommandsJSONBody[] =
     commands.map(buildDiscordCommand);

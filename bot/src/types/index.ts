@@ -1,1 +1,5 @@
-// This file will define types and interfaces specific to the bot.
+export * from './commands.type';
+export * from './pagination.type';
+export * from './users.type';
+export * from './roles.type';
+export * from './messageCommand.type';

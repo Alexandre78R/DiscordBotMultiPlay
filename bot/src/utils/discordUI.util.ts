@@ -4,6 +4,8 @@ import {
   EmbedBuilder,
   ColorResolvable,
 } from 'discord.js';
+import { BotLang } from '../config/bot-locales';
+import { tBot } from './tBot';
 
 export type UIType = 'success' | 'error' | 'warning' | 'info';
 
@@ -14,23 +16,33 @@ const COLORS: Record<UIType, ColorResolvable> = {
   info: 0x5865f2,
 };
 
-const TITLES: Record<UIType, string> = {
-  success: '✅ Succès',
-  error: '❌ Erreur',
-  warning: '⚠️ Attention',
-  info: 'ℹ️ Info',
-};
+// 🔹 Fonction pour générer dynamiquement les titles via tBot
+function getTitle(type: UIType, lang: BotLang): string {
+  const keys: Record<UIType, string> = {
+    success: 'SUCCESS',
+    error: 'ERROR',
+    warning: 'WARNING',
+    info: 'INFO',
+  };
+  console.log("keys[type]", keys[type]);
+  console.log("lang", lang);
+  return tBot(lang, keys[type]);
+}
 
+/**
+ * Crée un embed Discord
+ */
 export const createEmbed = (
   type: UIType,
   message: string,
+  lang: BotLang = 'fr',
   commandName?: string,
   authorTag?: string,
   authorAvatarUrl?: string,
 ): EmbedBuilder => {
-  const embed: EmbedBuilder = new EmbedBuilder()
+  const embed = new EmbedBuilder()
     .setColor(COLORS[type])
-    .setTitle(TITLES[type])
+    .setTitle(getTitle(type, lang))
     .setDescription(message)
     .setTimestamp();
 
@@ -44,21 +56,27 @@ export const createEmbed = (
   return embed;
 };
 
+/**
+ * Reply avec UI embed
+ */
 export const replyUI = async (
   ctx: ChatInputCommandInteraction | Message,
   res: { message: string; type: UIType },
+  lang: BotLang = 'fr',
   commandName?: string,
   authorTag?: string,
   authorAvatarUrl?: string,
-): Promise<any> => {
-  const embed: EmbedBuilder = createEmbed(res.type, res.message, commandName, authorTag, authorAvatarUrl);
+) => {
+  const embed = createEmbed(res.type, res.message, lang, commandName, authorTag, authorAvatarUrl);
 
+  // Si ctx est un slash command
   if ('reply' in ctx && 'isChatInputCommand' in ctx) {
     return ctx.reply({
       embeds: [embed],
-      ephemeral: res.type === 'error', // Les erreurs sont éphémères
+      ephemeral: res.type === 'error',
     });
   }
 
+  // Sinon ctx est un message classique
   return ctx.reply({ embeds: [embed] });
 };

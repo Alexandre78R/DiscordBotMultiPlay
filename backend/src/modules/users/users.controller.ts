@@ -13,6 +13,21 @@ export class UsersController {
     return this.usersService.getAllUsers();
   }
 
+  // GET /users/paginated?page=1&limit=20&search=abc&lang=en
+  @Get('paginated')
+  async getAllPaginated(
+    @Query('page') page = '1',
+    @Query('limit') limit = '20',
+    @Query('search') search?: string,
+    @Query('lang') lang: string = 'en',
+  ) {
+    return this.usersService.getUsersPaginated(
+      Number(page),
+      Number(limit),
+      search,
+    );
+  }
+
   // GET /users/:id?lang=en
   @Get(':id')
   async getById(

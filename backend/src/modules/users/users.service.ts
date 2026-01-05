@@ -2,6 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaClient} from '@prisma/client';
 import { I18nService, Lang } from '../core/i18n/i18n.service';
 import { User as PrismaUser } from '../../../prisma/generated/prisma';
+import { PaginatedUsers } from './paginated-users.type';
 
 @Injectable()
 export class UsersService {
@@ -17,6 +18,46 @@ export class UsersService {
 
   async getAllUsers(): Promise<PrismaUser[]> {
     return this.prisma.user.findMany();
+  }
+
+  async getUsersPaginated(
+    page = 1,
+    limit = 20,
+    search?: string,
+  ): Promise<PaginatedUsers> {
+    console.log("getUsersPaginated called with:", { page, limit, search });
+    const skip: number = (page - 1) * limit;
+
+    const where = search
+      ? {
+          OR: [
+            { tag: { contains: search } },
+            { discordId: { contains: search } },
+          ],
+        }
+      : {};
+
+    const [users, total] = await this.prisma.$transaction([
+      this.prisma.user.findMany({
+        where,
+        skip,
+        take: limit,
+        orderBy: { id: 'desc' },
+      }),
+      this.prisma.user.count({ where }),
+    ]);
+
+    console.log("getUsersPaginated result:", { page, limit, search, total, returned: users.length });
+
+    return {
+      data: users,
+      meta: {
+        total,
+        page,
+        limit,
+        totalPages: Math.ceil(total / limit),
+      },
+    };
   }
 
   async getUserById(id: number, lang: Lang = 'en'): Promise<PrismaUser> {
