@@ -11,16 +11,11 @@
     "start:prod": "node dist/main.js",
     "prisma:gen": "prisma generate",
     "prisma:studio": "prisma studio",
-
     "db:push": "prisma db push",
     "db:reset": "prisma migrate reset",
-
     "db:migrate": "prisma migrate dev",
     "db:migrate:init": "prisma migrate dev --name init",
-
     "db:deploy": "prisma migrate deploy",
-
-
     "dev:full": "npm run prisma:gen && npm run dev",
     "setup": "npm run prisma:gen && npm run db:migrate:init"
   },
@@ -38,6 +33,7 @@
   },
   "devDependencies": {
     "@nestjs/cli": "^10.4.9",
+    "@types/body-parser": "^1.19.6",
     "@types/node": "^25.2.2",
     "nodemon": "^3.1.11",
     "prisma": "^6.19.2",

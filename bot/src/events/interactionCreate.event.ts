@@ -17,6 +17,16 @@ export const registerInteractionCreate = (client: Client) => {
 
     const args: string[] = interaction.options.data.map(opt => opt.value?.toString() ?? '');
 
+    const userDiscordId: string = interaction.user.id;
+    const discordTag: string = interaction.user.discriminator === '0'
+    ? interaction.user.username // pas de tag, juste le username
+    : `${interaction.user.username}#${interaction.user.discriminator}`;
+
+    console.log("user", interaction.user);
+    
+    console.log(`Received interaction for command: ${commandName} from user: ${discordTag} (${userDiscordId}) with args: ${args.join(', ')} and lang: ${lang}`);
+    await backendAPI.findOrCreateUser(userDiscordId, discordTag);
+    
     const roles: AuthorInfo['roles'] =
       interaction.member &&
       'roles' in interaction.member &&
@@ -34,7 +44,7 @@ export const registerInteractionCreate = (client: Client) => {
       id: interaction.user.id,
       username: interaction.user.username,
       discriminator: interaction.user.discriminator,
-      tag: interaction.user.tag,
+      tag: discordTag,
       bot: interaction.user.bot,
       avatarUrl: interaction.user.displayAvatarURL(),
       roles,

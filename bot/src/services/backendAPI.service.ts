@@ -15,6 +15,14 @@ export const backendAPI = {
     return res.data;
   },
 
+  async findOrCreateUser(discordId: string, discordTag: string) {
+    console.log("backendAPI.findOrCreateUser called with:", { discordId, discordTag });
+    return axios.post(`${API_URL}/users/find-or-create`, {
+      discordId,
+      discordTag,
+    });
+  },
+
   // LOGS
   getLogs: async (): Promise<Log[]> => {
     const res = await axios.get<Log[]>(`${API_URL}/logs`);

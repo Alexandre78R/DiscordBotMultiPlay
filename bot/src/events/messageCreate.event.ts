@@ -29,12 +29,19 @@ export const registerMessageHandler = (client: Client): void => {
     // remove lang from args if valid
     const args = lang === rawArgs[0] ? rawArgs.slice(1) : rawArgs;
 
+    const userDiscordId: string = message.author.id;
+    const discordTag: string = message.author.discriminator === '0'
+    ? message.author.username // pas de tag, juste le username
+    : `${message.author.username}#${message.author.discriminator}`;
+    
+    await backendAPI.findOrCreateUser(userDiscordId, discordTag);
+
     // ✅ Build AuthorInfo
     const authorInfo: AuthorInfo = {
       id: message.author.id,
       username: message.author.username,
       discriminator: message.author.discriminator,
-      tag: message.author.tag,
+      tag: discordTag,
       bot: message.author.bot,
       avatarUrl: message.author.displayAvatarURL(),
       roles: message.guild

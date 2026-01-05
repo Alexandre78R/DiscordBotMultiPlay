@@ -1,32 +1,25 @@
 import { Controller, Get, Post, Put, Delete, Param, Body } from '@nestjs/common';
 import { UsersService } from './users.service';
+import { UserDTO } from './dto/user.dto';
+import { User } from '../../../prisma/generated/prisma';
 
 @Controller('users')
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
-  @Get()
-  async findAll() {
-    return this.usersService.findAll();
-  }
+  @Post('find-or-create')
+  async findOrCreate(@Body() body: UserDTO): Promise<User> {
+    const { discordId, discordTag }: UserDTO = body;
 
-  @Get(':id')
-  async findOne(@Param('id') id: string) {
-    return this.usersService.findOne(id);
-  }
+    console.log(
+      `Received find-or-create request for Discord ID: ${discordId}, Tag: ${discordTag}`,
+    );
 
-  @Post()
-  async create(@Body() data: any) {
-    return this.usersService.create(data);
-  }
+    const user: User = await this.usersService.findOrCreateUser(
+      discordId,
+      discordTag ?? '',
+    );
 
-  @Put(':id')
-  async update(@Param('id') id: string, @Body() data: any) {
-    return this.usersService.update(id, data);
-  }
-
-  @Delete(':id')
-  async remove(@Param('id') id: string) {
-    return this.usersService.remove(id);
+    return user;
   }
 }
