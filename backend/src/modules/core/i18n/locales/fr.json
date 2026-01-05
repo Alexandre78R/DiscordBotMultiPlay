@@ -19,5 +19,9 @@
 
   "help": {
     "message": "📚 Commandes disponibles :\n• /help\n• /ping"
+  },
+  "users": {
+    "not_found": "Utilisateur avec l'ID {id} introuvable",
+    "creation_failed": "Impossible de créer l'utilisateur avec l'ID Discord {discordId}"
   }
 }
