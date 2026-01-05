@@ -22,6 +22,16 @@ export class UsersController {
     return this.usersService.getUserById(id, lang as any);
   }
 
+  // GET /users/tag/:tag?lang=en
+  @Get('tag/:tag')
+  async getByTag(
+    @Param('tag') tag: string,
+    @Query('lang') lang: string = 'en'
+  ): Promise<PrismaUser> {
+    console.log('lang in getByTag:', lang); 
+    return this.usersService.getUserByTag(tag, lang as any);
+  }
+
   // POST /users/find-or-create
   @Post('find-or-create')
   async findOrCreate(
