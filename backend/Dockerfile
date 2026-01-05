@@ -3,44 +3,51 @@
 # ========================================
 FROM node:18-alpine AS development
 
+# 📂 Set working directory
 WORKDIR /app
 
-# Copie uniquement package.json et package-lock.json d'abord (cache Docker)
+# Copie package.json et package-lock.json pour le cache Docker
 COPY package*.json ./
 
-# Installation de toutes les dépendances (y compris devDependencies)
+# Installation complète avec devDependencies
 RUN npm install
 
-# ✅ Important : N'installez PAS @nestjs/cli globalement, 
-# il doit être dans devDependencies du package.json
-
-# Copie tout le reste du code
+# Copie le reste du code
 COPY . .
 
-# Expose le port
+# ⚡ Générer Prisma client après copie
+RUN npx prisma generate
+
+# Expose port NestJS
 EXPOSE 3001
 
-# ✅ La commande par défaut (sera override par docker-compose)
-CMD ["npm", "run", "start:dev"]
+# Commande par défaut pour dev (override possible via docker-compose)
+CMD ["npm", "run", "dev:full"]
 
 # ========================================
-# STAGE 2: Production (optionnel)
+# STAGE 2: Production
 # ========================================
 FROM node:18-alpine AS production
 
 WORKDIR /app
 
+# Copie package.json et package-lock.json
 COPY package*.json ./
 
-# En production, on installe seulement les dépendances de prod
+# Install only prod dependencies
 RUN npm ci --only=production
 
+# Copie tout le reste du code
 COPY . .
 
 # Build de l'application
 RUN npm run build
 
+# Génération du client Prisma pour prod
+RUN npx prisma generate
+
+# Expose port NestJS
 EXPOSE 3001
 
-# CMD ["node", "dist/main.js"]
-CMD ["npm", "run", "start:dev"]
+# Commande par défaut prod
+CMD ["node", "dist/main.js"]
