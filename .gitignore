@@ -149,4 +149,4 @@ dist
 .DS_Store
 
 # Ignore Prisma generated files (models, client, etc.) to avoid conflicts with the local environment and ensure they are generated correctly in each environment
-backend/Prisma/generated/*
+backend/Prisma/generated
