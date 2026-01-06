@@ -150,3 +150,6 @@ dist
 
 # Ignore Prisma generated files (models, client, etc.) to avoid conflicts with the local environment and ensure they are generated correctly in each environment
 backend/Prisma/generated
+
+# Ignore the generated monsters data file for fast line 
+backend/data/swarfarm_monsters.json
