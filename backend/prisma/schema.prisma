@@ -19,13 +19,36 @@ model User {
 
 model Monster {
   id          Int      @id @default(autoincrement())
-  externalId  Int?     @unique   // idMonster ancien
+  externalId  Int      @unique // ID de l'API Swarfarm
   name        String
+  element     String
+  stars       Int
+  type        String
+  awakened    Boolean  @default(false)
+  awakenBonus String?
+  
+  // Stats de base
+  baseHp        Int
+  baseAttack    Int
+  baseDefense   Int
+  speed         Int
+  critRate      Int
+  critDamage    Int
+  resistance    Int
+  accuracy      Int
+  
+  image       String
+  
   createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 
   leadTeams   Team[]   @relation("LeadMonster")
   secondTeams Team[]   @relation("SecondMonster")
   thirdTeams  Team[]   @relation("ThirdMonster")
+
+  @@index([element])
+  @@index([stars])
+  @@index([type])
 }
 
 model Team {
