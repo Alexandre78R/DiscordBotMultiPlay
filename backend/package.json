@@ -19,7 +19,8 @@
     "dev:full": "npm run prisma:gen && npm run dev",
     "setup": "npm run prisma:gen && npm run db:migrate:init",
     "generate:monsters": "ts-node scripts/generateMonsters.ts",
-    "fetch:monsters": "ts-node scripts/fetchMonsters.ts"
+    "fetch:monsters": "ts-node scripts/fetchMonsters.ts",
+    "import:monsters": "ts-node prisma/scripts/importMonsters.ts"
   },
   "dependencies": {
     "@nestjs/common": "^11.1.13",

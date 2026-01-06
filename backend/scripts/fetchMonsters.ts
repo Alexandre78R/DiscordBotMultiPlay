@@ -105,9 +105,9 @@ async function main() {
     fs.mkdirSync(outDir, { recursive: true });
   }
   
-  // Sauvegarder les données complètes
-  const outPath = path.join(outDir, "swarfarm_monsters.json");
-  fs.writeFileSync(outPath, JSON.stringify(monsters, null, 2), "utf-8");
+//   // Sauvegarder les données complètes
+//   const outPath = path.join(outDir, "swarfarm_monsters.json");
+//   fs.writeFileSync(outPath, JSON.stringify(monsters, null, 2), "utf-8");
 
   // Créer une version simplifiée
   const simplifiedMonsters = monsters.map(m => ({
@@ -162,7 +162,7 @@ async function main() {
   console.log("\n" + "=".repeat(60));
   console.log("✅ Récupération terminée !");
   console.log(`📊 Total de monstres : ${monsters.length}`);
-  console.log(`💾 Données complètes : ${outPath}`);
+//   console.log(`💾 Données complètes : ${outPath}`);
   console.log(`💾 Données simplifiées : ${simplifiedPath}`);
   console.log(`💾 Statistiques : ${statsPath}`);
   
