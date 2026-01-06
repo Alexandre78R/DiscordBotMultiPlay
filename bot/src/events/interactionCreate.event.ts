@@ -8,16 +8,17 @@ import { checkCooldown } from '../middlewares/cooldown.middleware';
 import { BotLang } from '../config/bot-locales';
 import { tBot } from '../utils/tBot';
 import { paginatedCommands } from '../utils/paginatedCommands.util';
+import { checkCommandActive } from '../middlewares/checkCommandActive';
 
 export const registerInteractionCreate = (client: Client) => {
   client.on('interactionCreate', async (interaction: Interaction) => {
     if (!interaction.isChatInputCommand()) return;
 
-    const commandName = interaction.commandName;
+    const commandName: string = interaction.commandName;
     const lang: BotLang = (interaction.options.getString('lang') ?? 'en') as BotLang;
     const args: string[] = interaction.options.data.map(opt => opt.value?.toString() ?? '');
 
-    const discordTag =
+    const discordTag: string =
       interaction.user.discriminator === '0'
         ? interaction.user.username
         : `${interaction.user.username}#${interaction.user.discriminator}`;
@@ -55,12 +56,28 @@ export const registerInteractionCreate = (client: Client) => {
       authorInfo,
       lang,
     };
-
-    const perm = checkPermissions(dto, { strict: true }, lang);
+    
+    // Maintenance
+    const maintenance = await checkCommandActive(dto, lang);
+    if (!maintenance.allowed) {
+      return replyUI(
+        interaction,
+        { message: maintenance.message!, type: 'error' },
+        lang,
+        commandName,
+        discordTag,
+        authorInfo.avatarUrl
+      );
+    }
+    
+    // Permissions
+    const perm: { allowed: boolean; message?: string } = checkPermissions(dto, { strict: true }, lang);
+    console.log("Permission check result:", perm);
     if (!perm.allowed) {
       return replyUI(interaction, { message: perm.message!, type: 'error' }, lang, commandName, discordTag, authorInfo.avatarUrl);
     }
 
+    // Cooldown
     if (!checkCooldown(dto, interaction, Number(process.env.COOLDOWN_SECONDS), lang)) return;
 
     try {

@@ -12,6 +12,7 @@ export class ListCommandsHandler implements CommandHandler {
   meta = {
     name: 'commands',
     description: 'List all commands',
+    isActive: true,
   };
 
   async execute(dto: ExecuteCommandDto, t: TranslateFn): Promise<ExecuteCommandResponseDto> {

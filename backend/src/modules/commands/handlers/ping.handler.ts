@@ -8,6 +8,7 @@ export class PingHandler implements CommandHandler {
   meta = {
     name: 'ping',
     description: 'Ping command',
+    isActive: true,
   };
 
   async execute(dto: ExecuteCommandDto, t: TranslateFn): Promise<ExecuteCommandResponseDto> {

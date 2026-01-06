@@ -8,6 +8,7 @@ import { checkCooldown } from '../middlewares/cooldown.middleware';
 import { BotLang } from '../config/bot-locales';
 import { tBot } from '../utils/tBot';
 import { paginatedCommands } from '../utils/paginatedCommands.util';
+import { checkCommandActive } from '../middlewares/checkCommandActive';
 
 export const registerMessageHandler = (client: Client): void => {
   const prefix: string = process.env.COMMAND_PREFIX ?? '!';
@@ -61,8 +62,21 @@ export const registerMessageHandler = (client: Client): void => {
       lang,
     };
 
+    // Maintenance
+    const maintenance: { allowed: boolean; message?: string } = await checkCommandActive(dto, lang);
+    if (!maintenance.allowed) {
+      return replyUI(
+        message,
+        { message: maintenance.message!, type: 'error' },
+        lang,
+        name,
+        discordTag,
+        authorInfo.avatarUrl
+      );
+    }
+    
     // Permissions
-    const perm = checkPermissions(dto, { strict: true }, lang);
+    const perm: { allowed: boolean; message?: string } = checkPermissions(dto, { strict: true }, lang);
     if (!perm.allowed) {
       return replyUI(message, { message: perm.message!, type: 'error' }, lang, name, discordTag, authorInfo.avatarUrl);
     }

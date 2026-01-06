@@ -11,6 +11,7 @@ export interface Command {
   id: number;
   name: string;
   description: string;
+  isActive: boolean;
 }
 
 export interface ExecuteCommandPayload {
@@ -29,7 +30,7 @@ export interface AuthorInfo {
   tag: string;
   bot: boolean;
   avatarUrl: string;
-  roles?: RoleInfo[];
+  roles: RoleInfo[];
 }
 
 export interface RoleInfo {

@@ -6,11 +6,21 @@
 
   "errors": {
     "unknown_command": "Unknown command.",
-    "execution_failed": "Error while executing the command."
+    "execution_failed": "Error while executing the command.",
+    "command_name_required": "Command name is required.",
+    "command_description_required": "Command description is required.",
+    "command_roles_required": "At least one role must be specified.",
+    "command_roles_unique": "Roles must not be duplicated."
   },
 
   "commands": {
-    "list_title": "📚 Available commands:"
+    "list_title": "📚 Available commands:",
+    "COMMAND_MAINTENANCE": "⚠️ This command is currently under maintenance.",
+    "permission_denied": "You do not have permission to execute this command.",
+    "maintenance": {
+      "invalid_args": "You must provide a command name and status (true/false).",
+      "updated": "Command {command} is now {status}."
+    }
   },
 
   "ping": {

@@ -20,6 +20,8 @@ export function checkPermissions(dto: ExecuteCommandPayload, options?: { strict?
     return strict ? 'unknown' : null;
   }).filter(Boolean) as RoleCategory[] ?? [];
 
+  
+
   const allowed: boolean = allowedRoles.some(role => role === 'everyone' || userRoles.includes(role));
 
   if (!allowed) {

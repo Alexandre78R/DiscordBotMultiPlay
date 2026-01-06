@@ -14,6 +14,8 @@ export const botLocales: Record<BotLang, Record<string, string>> = {
     EMPTY_LIST: "⚠️ No items to display",
     PAGE_OUT_OF_BOUNDS: "⚠️ Page {page} does not exist",
     PAGINATION_TIMEOUT: "⌛ Pagination session ended",
+    COMMAND_MAINTENANCE: "⚠️ This command is currently under maintenance."
+
   },
   fr: {
     SUCCESS: '✅ Succès',
@@ -28,5 +30,6 @@ export const botLocales: Record<BotLang, Record<string, string>> = {
     EMPTY_LIST: "⚠️ Aucun élément à afficher",
     PAGE_OUT_OF_BOUNDS: "⚠️ La page {page} n'existe pas",
     PAGINATION_TIMEOUT: "⌛ La session de pagination est terminée",
+    COMMAND_MAINTENANCE: "⚠️ Cette commande est actuellement en maintenance."
   },
 } as const;

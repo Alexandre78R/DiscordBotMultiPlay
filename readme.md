@@ -30,68 +30,112 @@ backend et bot sont séparés → communiquent via le réseau Docker Compose.
 
 Ex: depuis le bot : axios.get('http://backend:3001/users').
 
-DiscordBotMultiPlay/
-├─ backend/                 # NestJS backend
-│    ├─ node_modules/
-│    ├─ prisma/             # Prisma schema / migrations
-│    └─ src/
-│         └─ modules/
-│              ├─ commands/
-		       └─ core/
-		         └─ i18n/
-		              ├─ i18n.module.ts
-		              ├─ i18n.service.ts
-		              ├─ types.ts
-		              └─ locales/
-		                   ├─ en.json
-		                   └─ fr.json
-					├─ dto
-						├─ excute-command.dto.ts
-						├─ excute-command-response.dto.ts
-					├─ entities
-						├─ command.entity.ts
-					├─ handlers
-						├─ command-handler.interface.ts
-						├─ help.handler.ts
-						├─ listCommands.handler.ts
-						├─ ping.handler.ts
-			  		├─ commands.controller.ts
-					├─ commands.module.ts
-					├─ commands.service.ts
-				├─ logs/
-				└─ users/
-├─ bot/                     # Discord bot
-│    ├─ node_modules/
-│    └─ src/
-│         ├─ config/
-			├─ command-permissions.config.ts
-			├─ roles.config.ts
-			├─ bot-locales.ts
-│         ├─ events/
-| 			├─  messageCreate.event.ts
-			├─  interactionCreate.event.ts
-		  ├─ middlewares
-		  	├─  permissions.middleware.ts
-			├─  cooldown.middleware.ts
-│         ├─ services/
-			├─  index.ts
-			├─  commands.service.ts
-			├─  users.service.ts
-			├─  registerSlashCommands.service.ts
-│         ├─ types/
-			├─  index.ts
-			├─  commands.type.ts
-			├─  users.type.ts
-			├─  roles.type.ts
-			├─  pagination.type.ts
-			├─  messageCommand.type.ts
-│         └─ utils/
-			├─  discordUI.utils.ts
-			├─  discordTarget.util.ts
-			├─  paginatedCommands.util.ts
-			├─  pagination.util.ts
-			├─  tBot.ts
-├─ node_modules/            # racine
+
+# Nouveau l’arborescence
+ DiscordBotMultiPlay/
+├─ backend/                  # NestJS backend
+│   ├─ prisma/
+│   │   ├─ config.ts
+│   │   └─ generated/
+│   │       └─ prisma/
+│   │           ├─ client.d.ts
+│   │           ├─ default.d.ts
+│   │           ├─ edge.d.ts
+│   │           ├─ index.d.ts
+│   │           ├─ wasm.d.ts
+│   │           └─ runtime/
+│   │               ├─ index-browser.d.ts
+│   │               └─ library.d.ts
+│   ├─ scripts/
+│   │   ├─ fetchMonsters.ts
+│   │   ├─ generateMonsters.ts
+│   │   └─ importMonsters.ts
+│   └─ src/
+│       ├─ app.module.ts
+│       ├─ main.ts
+│       ├─ common/
+│       │   ├─ logger/
+│       │   │   └─ logger.service.ts
+│       │   └─ auth/
+│       │       ├─ roles.util.ts
+│       │       └─ guards/
+│       │           ├─ admin.guard.ts
+│       │           ├─ mod.guard.ts
+│       │           └─ member.guard.ts
+│       ├─ config/
+│       │   └─ roles.config.ts
+│       └─ modules/
+│           ├─ commands/
+│           │   ├─ commands.controller.ts
+│           │   ├─ commands.module.ts
+│           │   ├─ commands.service.ts
+│           │   ├─ dto/
+│           │   │   ├─ excute-command.dto.ts
+│           │   │   ├─ execute-command-response.dto.ts
+│           │   │   └─ maintenance-command.dto.ts
+│           │   ├─ entities/
+│           │   │   └─ command.entity.ts
+│           │   └─ handlers/
+│           │       ├─ command-handler.interface.ts
+│           │       ├─ help.handler.ts
+│           │       ├─ listCommands.handler.ts
+│           │       ├─ listUsers.handler.ts
+│           │       ├─ maintenance.handler.ts
+│           │       └─ ping.handler.ts
+│           ├─ core/
+│           │   └─ i18n/
+│           │       ├─ i18n.module.ts
+│           │       ├─ i18n.service.ts
+│           │       ├─ types.ts
+│           │       └─ locales/
+│           │           ├─ en.json
+│           │           └─ fr.json
+│           ├─ logs/
+│           │   ├─ logs.controller.ts
+│           │   ├─ logs.module.ts
+│           │   └─ logs.service.ts
+│           └─ users/
+│               ├─ paginated-users.type.ts
+│               ├─ users.controller.ts
+│               ├─ users.modules.ts
+│               ├─ users.service.ts
+│               └─ dto/
+│                   └─ user.dto.ts
+├─ bot/                      # Discord bot
+│   └─ src/
+│       ├─ index.ts
+│       ├─ config/
+│       │   ├─ bot-locales.ts
+│       │   ├─ command-permissions.config.ts
+│       │   ├─ index.ts
+│       │   └─ roles.config.ts
+│       ├─ events/
+│       │   ├─ index.ts
+│       │   ├─ interactionCreate.event.ts
+│       │   └─ messageCreate.event.ts
+│       ├─ middlewares/
+│       │   ├─ checkCommandActive.ts
+│       │   ├─ cooldown.middleware.ts
+│       │   └─ permissions.middleware.ts
+│       ├─ services/
+│       │   ├─ index.ts
+│       │   ├─ commands.service.ts
+│       │   ├─ users.service.ts
+│       │   └─ registerSlashCommands.service.ts
+│       ├─ types/
+│       │   ├─ index.ts
+│       │   ├─ commands.type.ts
+│       │   ├─ messageCommand.type.ts
+│       │   ├─ pagination.type.ts
+│       │   ├─ roles.type.ts
+│       │   └─ users.type.ts
+│       └─ utils/
+│           ├─ discordTarget.util.ts
+│           ├─ discordUI.util.ts
+│           ├─ paginatedCommands.util.ts
+│           ├─ pagination.util.ts
+│           └─ tBot.ts
+├─ node_modules/             # racine
 ├─ .git/
 └─ .vscode/
 
@@ -117,3 +161,10 @@ docker compose up
 # - docker-compose.yml (dev)
 # - docker-compose.prod.yml (prod)
 # Then run: docker compose up --build
+
+# Scan repetoire
+Get-ChildItem -Recurse -Filter *.ts |
+Where-Object { 
+    $_.FullName -notmatch '\\(dist|node_modules|\.vscode)\\' 
+} |
+Select-Object -ExpandProperty FullName > tous_les_fichiers_ts.txt

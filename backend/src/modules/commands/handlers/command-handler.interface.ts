@@ -11,6 +11,7 @@ export interface CommandHandler {
   meta: {
     name: string;
     description: string;
+    isActive: boolean;
   };
 
   execute(

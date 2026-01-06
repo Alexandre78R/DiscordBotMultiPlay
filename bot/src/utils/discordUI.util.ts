@@ -34,7 +34,7 @@ function getTitle(type: UIType, lang: BotLang): string {
  */
 export const createEmbed = (
   type: UIType,
-  message: string,
+  message: string | undefined | null, // 🔹 message peut être undefined
   lang: BotLang = 'fr',
   commandName?: string,
   authorTag?: string,
@@ -43,7 +43,7 @@ export const createEmbed = (
   const embed = new EmbedBuilder()
     .setColor(COLORS[type])
     .setTitle(getTitle(type, lang))
-    .setDescription(message)
+    .setDescription(message ?? '⚠️ Unknown error') // 🔹 fallback si message undefined
     .setTimestamp();
 
   if (commandName && authorTag) {
@@ -61,15 +61,14 @@ export const createEmbed = (
  */
 export const replyUI = async (
   ctx: ChatInputCommandInteraction | Message,
-  res: { message: string; type: UIType },
+  res: { message?: string; type: UIType }, // 🔹 message peut être optionnel
   lang: BotLang = 'fr',
   commandName?: string,
   authorTag?: string,
   authorAvatarUrl?: string,
 ) => {
-  const embed = createEmbed(res.type, res.message, lang, commandName, authorTag, authorAvatarUrl);
+  const embed = createEmbed(res.type, res.message ?? '⚠️ Unknown error', lang, commandName, authorTag, authorAvatarUrl);
 
-  // Si ctx est un slash command
   if ('reply' in ctx && 'isChatInputCommand' in ctx) {
     return ctx.reply({
       embeds: [embed],
@@ -77,6 +76,5 @@ export const replyUI = async (
     });
   }
 
-  // Sinon ctx est un message classique
   return ctx.reply({ embeds: [embed] });
 };

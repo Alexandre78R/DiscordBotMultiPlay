@@ -1,7 +1,9 @@
-import { Controller, Get, Post, Body } from '@nestjs/common';
+import { Controller, Get, Post, Body, Param, UseGuards } from '@nestjs/common';
 import { CommandsService } from './commands.service';
 import { ExecuteCommandDto } from './dto/excute-command.dto';
 import { CommandEntity } from './entities/command.entity';
+import { MaintenanceCommandDto } from './dto/maintenance-command.dto';
+import { AdminGuard } from '../../common/auth/guards/admin.guard';
 
 @Controller('commands')
 export class CommandsController {
@@ -12,13 +14,24 @@ export class CommandsController {
     return this.service.findAll();
   }
 
-  // @Post()
-  // create(@Body() command: CommandEntity) {
-  //   return this.service.create(command);
-  // }
-
   @Post('execute')
-  execute(@Body() dto: ExecuteCommandDto) {
-    return this.service.execute(dto);
+  async execute(@Body() dto: ExecuteCommandDto) {
+    return await this.service.executeCommand(dto);
+  }
+
+  @Post('maintenance')
+  @UseGuards(AdminGuard)
+  setMaintenance(@Body() dto: MaintenanceCommandDto, @Body('lang') lang: string) {
+    return this.service.updateCommandMaintenance(dto, lang as any);
+  }
+
+  @Get('status/:name')
+  getStatus(@Param('name') name: string) {
+    return this.service.getCommandStatus(name);
+  }
+
+  @Get('stats')
+  getStats() {
+    return this.service.getCommandStats();
   }
 }

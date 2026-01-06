@@ -19,6 +19,18 @@ export const commandsAPI = {
       `${API_URL}/commands/execute`,
       payload
     );
+    console.log("executeCommand --> response from executeCommand:", res.data);
+    return res.data;
+  },
+
+  getCommandStatus: async (name: string): Promise<{ isActive: boolean }> => {
+    const res = await axios.get<{ isActive: boolean }>(`${API_URL}/commands/status/${name}`);
+    console.log("response from getCommandStatus:", res.data);
+    return res.data;
+  },
+
+  setCommandStatus: async (name: string, isActive: boolean): Promise<Command> => {
+    const res = await axios.patch<Command>(`${API_URL}/commands/${name}/status`, { isActive });
     return res.data;
   },
 };

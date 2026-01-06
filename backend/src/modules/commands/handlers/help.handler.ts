@@ -5,7 +5,7 @@ import { ExecuteCommandDto } from "../dto/excute-command.dto";
 
 @Injectable()
 export class HelpHandler implements CommandHandler {
-  meta = { name: 'help', description: 'Show help' };
+  meta = { name: 'help', description: 'Show help', isActive: true };
 
   async execute(dto: ExecuteCommandDto, t: TranslateFn): Promise<ExecuteCommandResponseDto> {
     return {

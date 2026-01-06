@@ -14,6 +14,7 @@ export default class ListUsersHandler implements CommandHandler {
     name: 'list-users',
     description: 'List all users with pagination',
     usage: 'list-users [page] [limit] [search]',
+    isActive: true,
   };
 
   constructor(private readonly usersService: UsersService) {}
@@ -48,12 +49,12 @@ export default class ListUsersHandler implements CommandHandler {
 
     console.log("ListUsersHandler executed with:", { page, limit, search, total: paginated.meta.total });
 
-    const message =
+    const message: string =
       paginated.data.length === 0
         ? t('users.not_found')
         : t('users.listed', { count: paginated.data.length });
 
-    const type = paginated.data.length === 0 ? 'info' : 'success';
+    const type: 'info' | 'success' = paginated.data.length === 0 ? 'info' : 'success';
 
     return {
       message,
