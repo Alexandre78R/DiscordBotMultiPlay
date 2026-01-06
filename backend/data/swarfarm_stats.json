@@ -1,0 +1,27 @@
+{
+  "total_monsters": 2913,
+  "by_element": {
+    "Fire": 560,
+    "Water": 556,
+    "Wind": 577,
+    "Dark": 527,
+    "Light": 518,
+    "Pure": 175
+  },
+  "by_type": {
+    "Defense": 257,
+    "Support": 527,
+    "HP": 411,
+    "Attack": 1016,
+    "Material": 23,
+    "none": 679
+  },
+  "by_stars": {
+    "1": 726,
+    "2": 73,
+    "3": 219,
+    "4": 553,
+    "5": 803,
+    "6": 539
+  }
+}
