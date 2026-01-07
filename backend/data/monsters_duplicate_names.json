@@ -1,0 +1,1098 @@
+[
+  {
+    "name": "Forest Keeper",
+    "count": 3
+  },
+  {
+    "name": "Ghost",
+    "count": 4
+  },
+  {
+    "name": "Horned Frog",
+    "count": 4
+  },
+  {
+    "name": "Mimic",
+    "count": 4
+  },
+  {
+    "name": "Mushroom",
+    "count": 3
+  },
+  {
+    "name": "Sandman",
+    "count": 4
+  },
+  {
+    "name": "Angelmon",
+    "count": 25
+  },
+  {
+    "name": "King Angelmon",
+    "count": 5
+  },
+  {
+    "name": "Low Elemental",
+    "count": 5
+  },
+  {
+    "name": "Maned Boar",
+    "count": 3
+  },
+  {
+    "name": "Monster Flower",
+    "count": 4
+  },
+  {
+    "name": "Skull Soldier",
+    "count": 3
+  },
+  {
+    "name": "Surprise Box",
+    "count": 5
+  },
+  {
+    "name": "Elemental",
+    "count": 5
+  },
+  {
+    "name": "Garuda",
+    "count": 5
+  },
+  {
+    "name": "Harpu",
+    "count": 5
+  },
+  {
+    "name": "Colleen",
+    "count": 3
+  },
+  {
+    "name": "Hellhound",
+    "count": 5
+  },
+  {
+    "name": "Howl",
+    "count": 5
+  },
+  {
+    "name": "Imp",
+    "count": 5
+  },
+  {
+    "name": "Pixie",
+    "count": 5
+  },
+  {
+    "name": "Warbear",
+    "count": 5
+  },
+  {
+    "name": "Yeti",
+    "count": 5
+  },
+  {
+    "name": "Slime",
+    "count": 3
+  },
+  {
+    "name": "Sisroo",
+    "count": 3
+  },
+  {
+    "name": "Salamander",
+    "count": 6
+  },
+  {
+    "name": "Vagabond",
+    "count": 5
+  },
+  {
+    "name": "Allen",
+    "count": 3
+  },
+  {
+    "name": "Viking",
+    "count": 5
+  },
+  {
+    "name": "Fairy",
+    "count": 5
+  },
+  {
+    "name": "Seal",
+    "count": 3
+  },
+  {
+    "name": "Roid",
+    "count": 3
+  },
+  {
+    "name": "Devilmon",
+    "count": 5
+  },
+  {
+    "name": "Amazon",
+    "count": 5
+  },
+  {
+    "name": "Battle Mammoth",
+    "count": 5
+  },
+  {
+    "name": "Bearman",
+    "count": 5
+  },
+  {
+    "name": "Beast Hunter",
+    "count": 5
+  },
+  {
+    "name": "Bounty Hunter",
+    "count": 5
+  },
+  {
+    "name": "Drunken Master",
+    "count": 5
+  },
+  {
+    "name": "Cow Girl",
+    "count": 5
+  },
+  {
+    "name": "Golem",
+    "count": 6
+  },
+  {
+    "name": "Griffon",
+    "count": 5
+  },
+  {
+    "name": "Grim Reaper",
+    "count": 5
+  },
+  {
+    "name": "Sath",
+    "count": 3
+  },
+  {
+    "name": "Harpy",
+    "count": 5
+  },
+  {
+    "name": "High Elemental",
+    "count": 5
+  },
+  {
+    "name": "Imp Champion",
+    "count": 5
+  },
+  {
+    "name": "Inferno",
+    "count": 6
+  },
+  {
+    "name": "Inugami",
+    "count": 6
+  },
+  {
+    "name": "Living Armor",
+    "count": 5
+  },
+  {
+    "name": "Lizardman",
+    "count": 5
+  },
+  {
+    "name": "Magical Archer",
+    "count": 5
+  },
+  {
+    "name": "Martial Cat",
+    "count": 5
+  },
+  {
+    "name": "Minotauros",
+    "count": 5
+  },
+  {
+    "name": "Mystic Witch",
+    "count": 5
+  },
+  {
+    "name": "Rebecca",
+    "count": 3
+  },
+  {
+    "name": "Penguin Knight",
+    "count": 5
+  },
+  {
+    "name": "Serpent",
+    "count": 5
+  },
+  {
+    "name": "Taoist",
+    "count": 5
+  },
+  {
+    "name": "Kai'en",
+    "count": 3
+  },
+  {
+    "name": "Werewolf",
+    "count": 5
+  },
+  {
+    "name": "Barbaric King",
+    "count": 5
+  },
+  {
+    "name": "Brownie Magician",
+    "count": 5
+  },
+  {
+    "name": "Death Knight",
+    "count": 6
+  },
+  {
+    "name": "Epikion Priest",
+    "count": 5
+  },
+  {
+    "name": "Joker",
+    "count": 5
+  },
+  {
+    "name": "Kobold Bomber",
+    "count": 5
+  },
+  {
+    "name": "Kung Fu Girl",
+    "count": 5
+  },
+  {
+    "name": "Lich",
+    "count": 6
+  },
+  {
+    "name": "Nine-tailed Fox",
+    "count": 5
+  },
+  {
+    "name": "Ninja",
+    "count": 5
+  },
+  {
+    "name": "Phantom Thief",
+    "count": 5
+  },
+  {
+    "name": "Pierrette",
+    "count": 5
+  },
+  {
+    "name": "Rakshasa",
+    "count": 5
+  },
+  {
+    "name": "Samurai",
+    "count": 5
+  },
+  {
+    "name": "Sky Dancer",
+    "count": 5
+  },
+  {
+    "name": "Succubus",
+    "count": 5
+  },
+  {
+    "name": "Sylph",
+    "count": 6
+  },
+  {
+    "name": "Sylphid",
+    "count": 6
+  },
+  {
+    "name": "Undine",
+    "count": 6
+  },
+  {
+    "name": "Vampire",
+    "count": 5
+  },
+  {
+    "name": "Archangel",
+    "count": 5
+  },
+  {
+    "name": "Beast Monk",
+    "count": 5
+  },
+  {
+    "name": "Chimera",
+    "count": 6
+  },
+  {
+    "name": "Dragon",
+    "count": 5
+  },
+  {
+    "name": "Dragon Knight",
+    "count": 5
+  },
+  {
+    "name": "Hell Lady",
+    "count": 5
+  },
+  {
+    "name": "Ifrit",
+    "count": 10
+  },
+  {
+    "name": "Monkey King",
+    "count": 5
+  },
+  {
+    "name": "Occult Girl",
+    "count": 5
+  },
+  {
+    "name": "Oracle",
+    "count": 5
+  },
+  {
+    "name": "Phoenix",
+    "count": 6
+  },
+  {
+    "name": "Sage",
+    "count": 5
+  },
+  {
+    "name": "Polar Queen",
+    "count": 5
+  },
+  {
+    "name": "Valkyrja",
+    "count": 5
+  },
+  {
+    "name": "Hemos",
+    "count": 3
+  },
+  {
+    "name": "Megan",
+    "count": 3
+  },
+  {
+    "name": "Hiva",
+    "count": 3
+  },
+  {
+    "name": "Silia",
+    "count": 3
+  },
+  {
+    "name": "Prom",
+    "count": 3
+  },
+  {
+    "name": "Sia",
+    "count": 3
+  },
+  {
+    "name": "Linda",
+    "count": 3
+  },
+  {
+    "name": "Darion",
+    "count": 3
+  },
+  {
+    "name": "Thrain",
+    "count": 3
+  },
+  {
+    "name": "Seren",
+    "count": 3
+  },
+  {
+    "name": "Gina",
+    "count": 3
+  },
+  {
+    "name": "Jubelle",
+    "count": 3
+  },
+  {
+    "name": "Battle Scorpion",
+    "count": 3
+  },
+  {
+    "name": "Mischievous Bat",
+    "count": 3
+  },
+  {
+    "name": "Rainbowmon",
+    "count": 5
+  },
+  {
+    "name": "Charger Shark",
+    "count": 5
+  },
+  {
+    "name": "Pirate Captain",
+    "count": 5
+  },
+  {
+    "name": "Mermaid",
+    "count": 5
+  },
+  {
+    "name": "Sea Emperor",
+    "count": 5
+  },
+  {
+    "name": "Magic Knight",
+    "count": 5
+  },
+  {
+    "name": "Assassin",
+    "count": 5
+  },
+  {
+    "name": "Neostone Agent",
+    "count": 5
+  },
+  {
+    "name": "Martial Artist",
+    "count": 5
+  },
+  {
+    "name": "Neostone Fighter",
+    "count": 5
+  },
+  {
+    "name": "Mummy",
+    "count": 5
+  },
+  {
+    "name": "Anubis",
+    "count": 5
+  },
+  {
+    "name": "Horus",
+    "count": 5
+  },
+  {
+    "name": "Desert Queen",
+    "count": 5
+  },
+  {
+    "name": "Frankenstein",
+    "count": 5
+  },
+  {
+    "name": "Jack-o'-lantern",
+    "count": 5
+  },
+  {
+    "name": "Elven Ranger",
+    "count": 5
+  },
+  {
+    "name": "Harg",
+    "count": 5
+  },
+  {
+    "name": "Fairy King",
+    "count": 5
+  },
+  {
+    "name": "Panda Warrior",
+    "count": 5
+  },
+  {
+    "name": "Homunculus(Attack)",
+    "count": 6
+  },
+  {
+    "name": "Dice Magician",
+    "count": 5
+  },
+  {
+    "name": "Harp Magician",
+    "count": 5
+  },
+  {
+    "name": "Unicorn",
+    "count": 5
+  },
+  {
+    "name": "Homunculus(Support)",
+    "count": 4
+  },
+  {
+    "name": "Lyrith",
+    "count": 13
+  },
+  {
+    "name": "Chaos Beast Khi'zar Kha'jul",
+    "count": 3
+  },
+  {
+    "name": "Ancient Giant",
+    "count": 5
+  },
+  {
+    "name": "Legendary Dragon",
+    "count": 5
+  },
+  {
+    "name": "Ancient Lich King",
+    "count": 5
+  },
+  {
+    "name": "Incarnation of Greed",
+    "count": 8
+  },
+  {
+    "name": "Incarnation of Vendetta",
+    "count": 4
+  },
+  {
+    "name": "Incarnation of Protection",
+    "count": 4
+  },
+  {
+    "name": "Paladin",
+    "count": 5
+  },
+  {
+    "name": "Chakram Dancer",
+    "count": 5
+  },
+  {
+    "name": "Boomerang Warrior",
+    "count": 5
+  },
+  {
+    "name": "Dryad",
+    "count": 5
+  },
+  {
+    "name": "Druid",
+    "count": 5
+  },
+  {
+    "name": "Leos",
+    "count": 4
+  },
+  {
+    "name": "Kotos",
+    "count": 4
+  },
+  {
+    "name": "Guilles",
+    "count": 4
+  },
+  {
+    "name": "Giant Warrior",
+    "count": 7
+  },
+  {
+    "name": "Lightning Emperor",
+    "count": 5
+  },
+  {
+    "name": "Sniper Mk.I",
+    "count": 8
+  },
+  {
+    "name": "Cannon Girl",
+    "count": 5
+  },
+  {
+    "name": "Ancient Guardian",
+    "count": 5
+  },
+  {
+    "name": "Demon",
+    "count": 5
+  },
+  {
+    "name": "Gargoyle",
+    "count": 5
+  },
+  {
+    "name": "Beast Rider",
+    "count": 10
+  },
+  {
+    "name": "Fairy 2A",
+    "count": 5
+  },
+  {
+    "name": "Pixie 2A",
+    "count": 5
+  },
+  {
+    "name": "Warbear 2A",
+    "count": 5
+  },
+  {
+    "name": "Inugami 2A",
+    "count": 5
+  },
+  {
+    "name": "Werewolf 2A",
+    "count": 5
+  },
+  {
+    "name": "Martial Cat 2A",
+    "count": 5
+  },
+  {
+    "name": "Tower",
+    "count": 175
+  },
+  {
+    "name": "Small Crystal",
+    "count": 15
+  },
+  {
+    "name": "Medium Crystal",
+    "count": 14
+  },
+  {
+    "name": "Griffon 2A",
+    "count": 5
+  },
+  {
+    "name": "Art Master",
+    "count": 5
+  },
+  {
+    "name": "String Master",
+    "count": 5
+  },
+  {
+    "name": "RYU",
+    "count": 5
+  },
+  {
+    "name": "M. BISON",
+    "count": 5
+  },
+  {
+    "name": "DHALSIM",
+    "count": 5
+  },
+  {
+    "name": "CHUN-LI",
+    "count": 5
+  },
+  {
+    "name": "Striker",
+    "count": 5
+  },
+  {
+    "name": "Slayer",
+    "count": 5
+  },
+  {
+    "name": "Poison Master",
+    "count": 5
+  },
+  {
+    "name": "Blade Dancer",
+    "count": 5
+  },
+  {
+    "name": "Dimension Predator",
+    "count": 16
+  },
+  {
+    "name": "Hollow",
+    "count": 3
+  },
+  {
+    "name": "Void",
+    "count": 4
+  },
+  {
+    "name": "Predator's Wreckage",
+    "count": 10
+  },
+  {
+    "name": "Onmyouji",
+    "count": 5
+  },
+  {
+    "name": "Onimusha",
+    "count": 5
+  },
+  {
+    "name": "Mage",
+    "count": 5
+  },
+  {
+    "name": "Sky Surfer",
+    "count": 5
+  },
+  {
+    "name": "ROBO",
+    "count": 5
+  },
+  {
+    "name": "Totemist",
+    "count": 5
+  },
+  {
+    "name": "Weapon Master",
+    "count": 5
+  },
+  {
+    "name": "Rune Blacksmith",
+    "count": 5
+  },
+  {
+    "name": "Shadowcaster",
+    "count": 5
+  },
+  {
+    "name": "Hypnomeow",
+    "count": 5
+  },
+  {
+    "name": "Battle Angel",
+    "count": 5
+  },
+  {
+    "name": "Pure Vanilla Cookie",
+    "count": 5
+  },
+  {
+    "name": "Hollyberry Cookie",
+    "count": 5
+  },
+  {
+    "name": "Espresso Cookie",
+    "count": 5
+  },
+  {
+    "name": "Madeleine Cookie",
+    "count": 5
+  },
+  {
+    "name": "Pudding Princess",
+    "count": 5
+  },
+  {
+    "name": "Macaron Guard",
+    "count": 5
+  },
+  {
+    "name": "Black Tea Bunny",
+    "count": 5
+  },
+  {
+    "name": "Choco Knight",
+    "count": 5
+  },
+  {
+    "name": "King Slime",
+    "count": 3
+  },
+  {
+    "name": "길드보스(물)",
+    "count": 6
+  },
+  {
+    "name": "길드보스(불)",
+    "count": 6
+  },
+  {
+    "name": "길드보스(바람)",
+    "count": 6
+  },
+  {
+    "name": "Puppeteer",
+    "count": 5
+  },
+  {
+    "name": "Ezio",
+    "count": 5
+  },
+  {
+    "name": "Bayek",
+    "count": 5
+  },
+  {
+    "name": "Kassandra",
+    "count": 5
+  },
+  {
+    "name": "Eivor",
+    "count": 5
+  },
+  {
+    "name": "Templar Royal Guard",
+    "count": 6
+  },
+  {
+    "name": "Templar Elite Guard",
+    "count": 6
+  },
+  {
+    "name": "Steel Commander",
+    "count": 5
+  },
+  {
+    "name": "Desert Warrior",
+    "count": 5
+  },
+  {
+    "name": "Gladiatrix",
+    "count": 5
+  },
+  {
+    "name": "Mercenary Queen",
+    "count": 5
+  },
+  {
+    "name": "Indra",
+    "count": 5
+  },
+  {
+    "name": "Asura",
+    "count": 5
+  },
+  {
+    "name": "Ancient Spirit",
+    "count": 8
+  },
+  {
+    "name": "Devil Maiden",
+    "count": 5
+  },
+  {
+    "name": "Dokkaebi Lord",
+    "count": 5
+  },
+  {
+    "name": "Dokkaebi Princess and Sapsaree",
+    "count": 5
+  },
+  {
+    "name": "Twin Angels",
+    "count": 5
+  },
+  {
+    "name": "Geralt",
+    "count": 5
+  },
+  {
+    "name": "Ciri",
+    "count": 5
+  },
+  {
+    "name": "Yennefer",
+    "count": 5
+  },
+  {
+    "name": "Triss",
+    "count": 5
+  },
+  {
+    "name": "Hacker",
+    "count": 5
+  },
+  {
+    "name": "Cyborg",
+    "count": 5
+  },
+  {
+    "name": "Magic Order Guardian",
+    "count": 5
+  },
+  {
+    "name": "Magic Order Swordsinger",
+    "count": 5
+  },
+  {
+    "name": "Magic Order Enchantress",
+    "count": 5
+  },
+  {
+    "name": "Magic Order Elementalist",
+    "count": 5
+  },
+  {
+    "name": "Asmodeus",
+    "count": 7
+  },
+  {
+    "name": "Ath’Taros",
+    "count": 11
+  },
+  {
+    "name": "Satoru Gojo",
+    "count": 5
+  },
+  {
+    "name": "Yuji Itadori",
+    "count": 5
+  },
+  {
+    "name": "Megumi Fushiguro",
+    "count": 5
+  },
+  {
+    "name": "Nobara Kugisaki",
+    "count": 5
+  },
+  {
+    "name": "Drakan Warrior",
+    "count": 5
+  },
+  {
+    "name": "Werner",
+    "count": 10
+  },
+  {
+    "name": "Rick",
+    "count": 10
+  },
+  {
+    "name": "Tetsuya",
+    "count": 10
+  },
+  {
+    "name": "Aya",
+    "count": 10
+  },
+  {
+    "name": "Specter Princess",
+    "count": 5
+  },
+  {
+    "name": "Tomb Warden",
+    "count": 5
+  },
+  {
+    "name": "Tanjiro Kamado",
+    "count": 5
+  },
+  {
+    "name": "Nezuko Kamado",
+    "count": 10
+  },
+  {
+    "name": "Inosuke Hashibira",
+    "count": 10
+  },
+  {
+    "name": "Zenitsu Agatsuma",
+    "count": 5
+  },
+  {
+    "name": "Azure Dragon Swordsman",
+    "count": 10
+  },
+  {
+    "name": "Vermilion Bird Dancer",
+    "count": 10
+  },
+  {
+    "name": "White Tiger Blade Master",
+    "count": 10
+  },
+  {
+    "name": "Qilin Slasher",
+    "count": 10
+  },
+  {
+    "name": "Beetle Guardian",
+    "count": 5
+  },
+  {
+    "name": "Jin Kazama",
+    "count": 5
+  },
+  {
+    "name": "Hwoarang",
+    "count": 5
+  },
+  {
+    "name": "Paul Phoenix",
+    "count": 5
+  },
+  {
+    "name": "Nina Williams",
+    "count": 5
+  },
+  {
+    "name": "Frostjade Beast Khi'zar Kha'jul",
+    "count": 3
+  },
+  {
+    "name": "Blazing Beast Khi'zar Kha'jul",
+    "count": 3
+  },
+  {
+    "name": "Tempest Beast Khi'zar Kha'jul",
+    "count": 3
+  },
+  {
+    "name": "Arcane Weapon",
+    "count": 5
+  },
+  {
+    "name": "Centaur Knight",
+    "count": 5
+  },
+  {
+    "name": "Twisted Wraithlord",
+    "count": 12
+  },
+  {
+    "name": "Kai",
+    "count": 10
+  },
+  {
+    "name": "Taebaek",
+    "count": 10
+  },
+  {
+    "name": "Duke",
+    "count": 10
+  },
+  {
+    "name": "Shasha",
+    "count": 10
+  },
+  {
+    "name": "Justice",
+    "count": 5
+  },
+  {
+    "name": "Gandalf",
+    "count": 10
+  },
+  {
+    "name": "Aragorn",
+    "count": 10
+  },
+  {
+    "name": "Legolas",
+    "count": 10
+  },
+  {
+    "name": "Gollum",
+    "count": 10
+  }
+]

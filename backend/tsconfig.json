@@ -4,7 +4,7 @@
     "module": "CommonJS",
     "lib": ["ES2022", "DOM"],
     "outDir": "./dist",
-    "rootDir": "./src",
+    // "rootDir": "./src",
     "strict": true,
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
@@ -14,5 +14,5 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "exclude": ["node_modules", "dist", "prisma.config.ts", "scripts", "prisma"]
+  "exclude": ["node_modules", "dist", "prisma.config.ts", "prisma"]
 }

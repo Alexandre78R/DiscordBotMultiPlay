@@ -49905,10 +49905,10 @@
       "attack": 878,
       "defense": 571,
       "speed": 103,
-      "crit_rate": 15,
+      "crit_rate": 30,
       "crit_damage": 50,
       "resistance": 15,
-      "accuracy": 25
+      "accuracy": 0
     },
     "image": "https://swarfarm.com/static/herders/images/monsters/unit_icon_0167_1_3.png"
   },
@@ -50798,10 +50798,10 @@
       "attack": 878,
       "defense": 571,
       "speed": 103,
-      "crit_rate": 15,
+      "crit_rate": 30,
       "crit_damage": 50,
       "resistance": 15,
-      "accuracy": 25
+      "accuracy": 0
     },
     "image": "https://swarfarm.com/static/herders/images/monsters/unit_icon_0179_1_3.png"
   },
