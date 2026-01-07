@@ -15,6 +15,7 @@ export default class ListUsersHandler implements CommandHandler {
     description: 'List all users with pagination',
     usage: 'list-users [page] [limit] [search]',
     isActive: true,
+    roleLevels : ["admin"],
   };
 
   constructor(private readonly usersService: UsersService) {}

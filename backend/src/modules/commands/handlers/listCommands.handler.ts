@@ -4,6 +4,7 @@ import { CommandsService } from '../commands.service';
 import { CommandEntity } from '../entities/command.entity';
 import { ExecuteCommandResponseDto } from '../dto/execute-command-response.dto';
 import { ExecuteCommandDto } from '../dto/excute-command.dto';
+import { isAdminRole, isModRole, isMemberRole } from '../../../common/auth/roles.util';
 
 @Injectable()
 export class ListCommandsHandler implements CommandHandler {
@@ -16,13 +17,29 @@ export class ListCommandsHandler implements CommandHandler {
   };
 
   async execute(dto: ExecuteCommandDto, t: TranslateFn): Promise<ExecuteCommandResponseDto> {
+    const userRoles = dto.authorInfo.roles?.map(r => r.name) ?? [];
     const commands = this.commandsService.findAll();
+
+    const visible = commands.filter(cmd => {
+      const levels = cmd.roleLevels;
+
+      // pas de roleLevels = publique
+      if (!levels || levels.length === 0) return true;
+
+      // autorisation si au moins un role correspond
+      return levels.some(level => {
+        if (level === 'admin') return isAdminRole(userRoles);
+        if (level === 'mod') return isModRole(userRoles);
+        if (level === 'member') return isMemberRole(userRoles);
+        return false;
+      });
+    });
 
     return {
       message:
         t('commands.list_title') +
         '\n' +
-        commands.map(c => `• ${c.name}`).join('\n'),
+        visible.map(c => `• ${c.name}`).join('\n'),
       type: 'info',
     };
   }

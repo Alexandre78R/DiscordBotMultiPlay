@@ -8,22 +8,28 @@ import {
   Post,
   Body,
   NotFoundException,
+  UseGuards,
 } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { Lang } from '../core/i18n/i18n.service';
 import { User as PrismaUser } from '@prisma/client';
 import { PaginatedUsers } from './paginated-users.type';
+import { AdminGuard } from '../../common/auth/guards/admin.guard';
+import { ModGuard } from '../../common/auth/guards/mod.guard';
+import { MemberGuard } from '../../common/auth/guards/member.guard';
 
 @Controller('users')
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
   @Get()
+  @UseGuards(AdminGuard)
   getAll(): Promise<PrismaUser[]> {
     return this.usersService.getAllUsers();
   }
 
   @Get('paginated')
+  @UseGuards(AdminGuard)
   getAllPaginated(
     @Query('page', ParseIntPipe) page = 1,
     @Query('limit', ParseIntPipe) limit = 20,
@@ -33,6 +39,7 @@ export class UsersController {
   }
 
   @Get(':id')
+  @UseGuards(MemberGuard)
   async getById(
     @Param('id', ParseIntPipe) id: number,
     @Query('lang') lang: Lang = 'en',
@@ -42,6 +49,7 @@ export class UsersController {
   }
 
   @Get('tag/:tag')
+  @UseGuards(AdminGuard, ModGuard)
   async getByTag(
     @Param('tag') tag: string,
     @Query('lang') lang: Lang = 'en',
@@ -51,6 +59,7 @@ export class UsersController {
   }
 
   @Post('find-or-create')
+  @UseGuards(MemberGuard)
   findOrCreate(
     @Body('discordId') discordId: string,
     @Body('discordTag') discordTag: string,

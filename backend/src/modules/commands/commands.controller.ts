@@ -4,17 +4,20 @@ import { ExecuteCommandDto } from './dto/excute-command.dto';
 import { CommandEntity } from './entities/command.entity';
 import { MaintenanceCommandDto } from './dto/maintenance-command.dto';
 import { AdminGuard } from '../../common/auth/guards/admin.guard';
+import { MemberGuard } from '../../common/auth/guards/member.guard';
 
 @Controller('commands')
 export class CommandsController {
   constructor(private readonly service: CommandsService) {}
 
   @Get()
+  @UseGuards(MemberGuard)
   getAll(): CommandEntity[] {
     return this.service.findAll();
   }
 
   @Post('execute')
+  @UseGuards(MemberGuard)
   async execute(@Body() dto: ExecuteCommandDto) {
     return await this.service.executeCommand(dto);
   }
@@ -26,11 +29,13 @@ export class CommandsController {
   }
 
   @Get('status/:name')
+  @UseGuards(AdminGuard)
   getStatus(@Param('name') name: string) {
     return this.service.getCommandStatus(name);
   }
 
   @Get('stats')
+  @UseGuards(AdminGuard)
   getStats() {
     return this.service.getCommandStats();
   }

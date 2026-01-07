@@ -9,6 +9,7 @@ export class PingHandler implements CommandHandler {
     name: 'ping',
     description: 'Ping command',
     isActive: true,
+    roleLevels : ["member", "mod", "admin"]
   };
 
   async execute(dto: ExecuteCommandDto, t: TranslateFn): Promise<ExecuteCommandResponseDto> {

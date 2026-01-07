@@ -11,6 +11,7 @@ export class MaintenanceHandler implements CommandHandler {
     name: 'maintenance',
     description: 'Activate or deactivate a command',
     isActive: true,
+    roleLevels : ["admin"],
   };
 
   constructor(private readonly commandsService: CommandsService) {}
