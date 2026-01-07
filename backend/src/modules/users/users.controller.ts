@@ -11,7 +11,7 @@ import {
 } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { Lang } from '../core/i18n/i18n.service';
-import { User as PrismaUser } from '../../../prisma/generated/prisma';
+import { User as PrismaUser } from '@prisma/client';
 import { PaginatedUsers } from './paginated-users.type';
 
 @Controller('users')

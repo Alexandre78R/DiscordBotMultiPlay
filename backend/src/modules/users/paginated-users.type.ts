@@ -1,4 +1,4 @@
-import { User } from '../../../prisma/generated/prisma';
+import { User } from '@prisma/client';
 
 export interface PaginatedUsers {
   data: User[];

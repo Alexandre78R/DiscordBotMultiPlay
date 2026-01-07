@@ -1,7 +1,6 @@
 // users.service.ts
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { PrismaClient } from '@prisma/client';
-import { User as PrismaUser } from '../../../prisma/generated/prisma';
+import { PrismaClient, User as PrismaUser } from '@prisma/client';
 import { PaginatedUsers } from './paginated-users.type';
 import { I18nService, Lang } from '../core/i18n/i18n.service';
 

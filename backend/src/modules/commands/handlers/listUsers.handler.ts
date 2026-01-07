@@ -4,9 +4,9 @@ import { ExecuteCommandDto } from '../../commands/dto/excute-command.dto';
 import {
   ExecuteCommandPaginatedResponseDto
 } from '../../commands/dto/execute-command-response.dto';
-import { User as PrismaUser } from '../../../../prisma/generated/prisma';
 import { Paginated } from '../../users/paginated-users.type';
 import { UsersService } from '../../users/users.service';
+import { User as PrismaUser } from '@prisma/client';
 
 @Injectable()
 export default class ListUsersHandler implements CommandHandler {

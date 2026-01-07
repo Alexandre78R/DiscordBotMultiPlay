@@ -5,7 +5,7 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-      target: development
+      # target: development
     container_name: bot-backend
     working_dir: /app
     command: npm run start:dev
@@ -18,8 +18,9 @@ services:
       NODE_ENV: development
       DATABASE_URL: "${DATABASE_URL}"
     volumes:
-      - ./backend:/app
-      - /app/node_modules
+      - ./backend/src:/app/src                    # Seulement le code source
+      # - ./backend/prisma:/app/prisma              # Schema seulement
+      # - /app/node_modules                         # Garde Prisma Dockernisé
     restart: unless-stopped
 
   bot:

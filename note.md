@@ -139,7 +139,7 @@ Ex: depuis le bot : axios.get('http://backend:3001/users').
 ├─ .git/
 └─ .vscode/
 
-# Fixed build backend update package isntall , update config TS etc... 
+# Fixed build backend update package install , update config TS etc... 
 docker compose build backend --no-cache
 docker compose up -d
 
