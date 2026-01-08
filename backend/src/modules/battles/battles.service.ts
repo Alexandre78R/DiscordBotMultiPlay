@@ -38,6 +38,21 @@ export class BattlesService {
     }) as Promise<PrismaBattle>;
   }
 
+  async getUserBattles(discordId: string) {
+    return this.prisma.battle.findMany({
+      where: {
+        user: { discordId },
+      },
+      orderBy: {
+        createdAt: 'desc',
+      },
+      include: {
+        offense: true,
+        defense: true,
+      },
+    });
+  }
+
   private async getOrCreateTeam(names: string[], t: (key: string, vars?: any) => string) {
     const monsters: PrismaMonster[] = await this.resolveMonsters(names, t);
     const [lead, second, third] = monsters;
