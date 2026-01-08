@@ -20,14 +20,22 @@
 
   "commands": {
     "offense": {
-      "description": "Save an offense battle",
+      "description": "Use command !offense help for usage instructions",
       "saved": "✅ Battle saved",
-      "execution_failed": "Error while saving the battle"
+      "execution_failed": "Error while saving the battle",
+      "help_message": "📚 Usage of /offense:\n/offense offense1 offense2 offense3 defense1 defense2 defense3 result [lang]\n- offense1 → 3: Names of your offensive monsters\n- defense1 → 3: Names of your defensive monsters\n- result: W for win, L for loss\n- lang: optional, 'en' or 'fr'\n\nExample:\n/offense lushen \"Homunculus Dark\" \"Homunculus Dark\" \"Homunculus Dark\" \"Homunculus Dark\" \"Homunculus Dark\" \"Homunculus Dark\" W fr"
+    },
+    "list-users": {
+      "description": "List all users with pagination"
+    },
+    "ping": {
+      "description": "Ping command"
     },
     "list_title": "📚 Available commands:",
     "COMMAND_MAINTENANCE": "⚠️ This command is currently under maintenance.",
     "permission_denied": "You do not have permission to execute this command.",
     "maintenance": {
+      "description": "Activate or deactivate a command",
       "invalid_args": "You must provide a command name and status (true/false).",
       "updated": "Command {command} is now {status}."
     }

@@ -7,7 +7,7 @@ import { ExecuteCommandResponseDto } from '../dto/execute-command-response.dto';
 export class PingHandler implements CommandHandler {
   meta = {
     name: 'ping',
-    description: 'Ping command',
+    description: 'commands.ping.description',
     isActive: true,
     roleLevels : ["member", "mod", "admin"]
   };

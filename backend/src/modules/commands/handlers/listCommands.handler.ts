@@ -6,6 +6,8 @@ import { ExecuteCommandResponseDto } from '../dto/execute-command-response.dto';
 import { ExecuteCommandDto } from '../dto/excute-command.dto';
 import { isAdminRole, isModRole, isMemberRole } from '../../../common/auth/roles.util';
 
+const prefix: string = process.env.COMMAND_PREFIX || '!';
+
 @Injectable()
 export class ListCommandsHandler implements CommandHandler {
   constructor(private readonly commandsService: CommandsService) {}
@@ -39,7 +41,7 @@ export class ListCommandsHandler implements CommandHandler {
       message:
         t('commands.list_title') +
         '\n' +
-        visible.map(c => `• ${c.name}`).join('\n'),
+        visible.map(c => `${prefix}${c.name} - ${t(c.description)}`).join('\n'),
       type: 'info',
     };
   }

@@ -15,13 +15,21 @@ export default class OffenseHandler implements CommandHandler {
   ) {}
     meta = {
         name: 'offense',
-        description: 'Save an offense battle',
+        description: 'commands.offense.description',
         isActive: true,
         roleLevels : ["member", "mod", "admin"]
     };
 
   async execute(dto: ExecuteCommandDto, t: TranslateFn): Promise<ExecuteCommandResponseDto> {
     try {
+
+      if (dto.args[0]?.toLowerCase() === 'help') {
+        return {
+          message: t('commands.offense.help_message'),
+          type: 'info' as CommandResponseType,
+        };
+      }
+
       // 1️⃣ Parser les arguments
       const { offense, defense, result } = this.parser.parse(dto, t);
 

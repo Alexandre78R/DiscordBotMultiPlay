@@ -18,14 +18,22 @@
   },
   "commands": {
     "offense": {
-      "description": "Enregistre une bataille offensive",
+      "description": "Utilisez la commande !offense help pour obtenir des instructions d'utilisation.",
       "saved": "✅ Bataille enregistrée",
-      "execution_failed": "Erreur lors de l'enregistrement de la bataille"
+      "execution_failed": "Erreur lors de l'enregistrement de la bataille",
+      "help_message": "📚 Utilisation de /offense :\n/offense offense1 offense2 offense3 defense1 defense2 defense3 result [lang]\n- offense1 → 3 : Noms de vos monstres offensifs\n- defense1 → 3 : Noms de vos monstres défensifs\n- result : W pour victoire, L pour défaite\n- lang : optionnel, 'en' ou 'fr'\n\nExemple :\n/offense lushen \"Homunculus Dark\" \"Homunculus Dark\" \"Homunculus Dark\" \"Homunculus Dark\" \"Homunculus Dark\" \"Homunculus Dark\" W fr"
+    },
+    "list-users": {
+      "description": "Liste tous les utilisateurs avec pagination"
+    },
+    "ping": {
+      "description": "Commande Ping"
     },
     "list_title": "📚 Commandes disponibles :",
     "COMMAND_MAINTENANCE": "⚠️ Cette commande est actuellement en maintenance.",
     "permission_denied": "Vous n'avez pas la permission d'exécuter cette commande.",
     "maintenance": {
+      "description": "Activer ou désactiver une commande",
       "invalid_args": "Vous devez fournir un nom de commande et un statut (true/false).",
       "updated": "La commande {command} est maintenant {status}."
     }

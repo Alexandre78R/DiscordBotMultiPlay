@@ -9,7 +9,7 @@ import { Roles } from '../../../config/roles.config';
 export class MaintenanceHandler implements CommandHandler {
   meta = {
     name: 'maintenance',
-    description: 'Activate or deactivate a command',
+    description: 'commands.maintenance.description',
     isActive: true,
     roleLevels : ["admin"],
   };

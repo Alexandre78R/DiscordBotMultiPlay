@@ -12,7 +12,7 @@ import { User as PrismaUser } from '@prisma/client';
 export default class ListUsersHandler implements CommandHandler {
   meta = {
     name: 'list-users',
-    description: 'List all users with pagination',
+    description: 'commands.list-users.description',
     usage: 'list-users [page] [limit] [search]',
     isActive: true,
     roleLevels : ["admin"],
