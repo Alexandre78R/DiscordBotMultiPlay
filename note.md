@@ -32,75 +32,101 @@ Ex: depuis le bot : axios.get('http://backend:3001/users').
 
 
 # Nouveau l’arborescence
- DiscordBotMultiPlay/
-├─ backend/                  # NestJS backend
-│   ├─ prisma/
-│   │   ├─ config.ts
-│   │   └─ generated/
-│   │       └─ prisma/
-│   │           ├─ client.d.ts
-│   │           ├─ default.d.ts
-│   │           ├─ edge.d.ts
-│   │           ├─ index.d.ts
-│   │           ├─ wasm.d.ts
-│   │           └─ runtime/
-│   │               ├─ index-browser.d.ts
-│   │               └─ library.d.ts
-│   ├─ scripts/
-│   │   ├─ fetchMonsters.ts
-│   │   ├─ generateMonsters.ts
-│   │   └─ importMonsters.ts
-│   └─ src/
-│       ├─ app.module.ts
-│       ├─ main.ts
-│       ├─ common/
-│       │   ├─ logger/
-│       │   │   └─ logger.service.ts
-│       │   └─ auth/
-│       │       ├─ roles.util.ts
-│       │       └─ guards/
-│       │           ├─ admin.guard.ts
-│       │           ├─ mod.guard.ts
-│       │           └─ member.guard.ts
-│       ├─ config/
-│       │   └─ roles.config.ts
-│       └─ modules/
-│           ├─ commands/
-│           │   ├─ commands.controller.ts
-│           │   ├─ commands.module.ts
-│           │   ├─ commands.service.ts
-│           │   ├─ dto/
-│           │   │   ├─ excute-command.dto.ts
-│           │   │   ├─ execute-command-response.dto.ts
-│           │   │   └─ maintenance-command.dto.ts
-│           │   ├─ entities/
-│           │   │   └─ command.entity.ts
-│           │   └─ handlers/
-│           │       ├─ command-handler.interface.ts
-│           │       ├─ help.handler.ts
-│           │       ├─ listCommands.handler.ts
-│           │       ├─ listUsers.handler.ts
-│           │       ├─ maintenance.handler.ts
-│           │       └─ ping.handler.ts
-│           ├─ core/
-│           │   └─ i18n/
-│           │       ├─ i18n.module.ts
-│           │       ├─ i18n.service.ts
-│           │       ├─ types.ts
-│           │       └─ locales/
-│           │           ├─ en.json
-│           │           └─ fr.json
-│           ├─ logs/
-│           │   ├─ logs.controller.ts
-│           │   ├─ logs.module.ts
-│           │   └─ logs.service.ts
-│           └─ users/
-│               ├─ paginated-users.type.ts
-│               ├─ users.controller.ts
-│               ├─ users.modules.ts
-│               ├─ users.service.ts
-│               └─ dto/
-│                   └─ user.dto.ts
+DiscordBotMultiPlay/
+│
+├── apps/
+│   ├── backend/
+│   │   ├── src/
+│   │   │   ├── main.ts
+│   │   │   ├── app.module.ts
+│   │   │
+│   │   │   ├── core/                    # infra technique (shared)
+│   │   │   │   ├── prisma/
+│   │   │   │   │   ├── prisma.module.ts
+│   │   │   │   │   └── prisma.service.ts
+│   │   │   │   ├── logger/
+│   │   │   │   │   └── logger.service.ts
+│   │   │   │   ├── auth/
+│   │   │   │   │   ├── guards/
+│   │   │   │   │   └── roles.util.ts
+│   │   │   │   └── i18n/
+│   │   │   │       ├── i18n.module.ts
+│   │   │   │       ├── i18n.service.ts
+│   │   │   │       └── locales/
+│   │   │   │           ├── en.json
+│   │   │   │           └── fr.json
+│   │   │
+│   │   │   ├── config/
+│   │   │   │   └── roles.config.ts
+│   │   │
+│   │   │   ├── modules/                 # domain features
+│   │   │   │
+│   │   │   │   ├── battles/
+│   │   │   │   │   ├── battles.module.ts
+│   │   │   │   │   ├── battles.service.ts
+│   │   │   │   │   └── validators/
+│   │   │   │   │       └── battle-validator.middleware.ts
+│   │   │   │
+│   │   │   │   ├── commands/
+│   │   │   │   │   ├── commands.module.ts
+│   │   │   │   │   ├── commands.controller.ts
+│   │   │   │   │   ├── commands.service.ts
+│   │   │   │   │   │
+│   │   │   │   │   ├── dto/
+│   │   │   │   │   ├── entities/
+│   │   │   │   │   ├── middlewares/
+│   │   │   │   │   │   └── offense-parser.middleware.ts
+│   │   │   │   │   │
+│   │   │   │   │   └── handlers/
+│   │   │   │   │       ├── help.handler.ts
+│   │   │   │   │       ├── ping.handler.ts
+│   │   │   │   │       ├── maintenance.handler.ts
+│   │   │   │   │       ├── offense/
+│   │   │   │   │       │   ├── offense.handler.ts
+│   │   │   │   │       │   ├── offense.constants.ts
+│   │   │   │   │       │   └── offense.types.ts
+│   │   │   │   │       └── users/
+│   │   │   │   │           ├── listUsers.handler.ts
+│   │   │   │   │           └── listCommands.handler.ts
+│   │   │   │
+│   │   │   │   ├── users/
+│   │   │   │   │   ├── users.module.ts
+│   │   │   │   │   ├── users.service.ts
+│   │   │   │   │   ├── users.controller.ts
+│   │   │   │   │   └── dto/
+│   │   │   │
+│   │   │   │   └── logs/
+│   │   │   │       ├── logs.module.ts
+│   │   │   │       ├── logs.service.ts
+│   │   │   │       └── logs.controller.ts
+│   │   │
+│   │   ├── data/
+│   │   │   ├── monsters_duplicate_names.json
+│   │   │   └── homunculus_map.json
+│   │   │
+│   │   ├── prisma/
+│   │   │   ├── schema.prisma
+│   │   │   └── scripts/
+│   │   │       └── importMonsters.ts
+│   │   │
+│   │   └── scripts/
+│   │       ├── fetchMonsters.ts
+│   │       ├── findDuplicates.ts
+│   │       └── generateMonsters.ts
+│   │
+│   └── bot/
+│       └── src/
+│           ├── index.ts
+│           ├── config/
+│           ├── events/
+│           ├── middlewares/
+│           ├── services/
+│           ├── types/
+│           └── utils/
+│
+├──     .env
+├──    package.json
+│      tsconfig.json
 ├─ bot/                      # Discord bot
 │   └─ src/
 │       ├─ index.ts

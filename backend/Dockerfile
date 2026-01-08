@@ -14,7 +14,8 @@ RUN npx prisma generate
 
 COPY . .
 COPY .env* ./
-
+COPY data data
+COPY scripts scripts
 EXPOSE 3001
 CMD ["npm", "run", "start:dev"]
 

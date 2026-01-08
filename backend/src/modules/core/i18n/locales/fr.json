@@ -3,17 +3,25 @@
     "error": "Une erreur est survenue",
     "success": "Succès"
   },
-
   "errors": {
     "unknown_command": "Commande inconnue.",
     "execution_failed": "Erreur lors de l’exécution de la commande.",
     "command_name_required": "Le nom de la commande est obligatoire.",
     "command_description_required": "La description de la commande est obligatoire.",
     "command_roles_required": "Il doit y avoir au moins un rôle autorisé.",
-    "command_roles_unique": "Les rôles ne doivent pas être dupliqués."
+    "command_roles_unique": "Les rôles ne doivent pas être dupliqués.",
+    "monster_forbidden": "Le monstre \"{name}\" est interdit et ne peut pas être utilisé.",
+    "monster_not_found": "Le monstre \"{name}\" est introuvable.",
+    "team_size_invalid": "Chaque équipe doit contenir exactement {count} monstres.",
+    "format_invalid": "Format attendu : offense1 offense2 offense3 - defense1 defense2 defense3 - W/L",
+    "parsing_result_invalid": "Le résultat doit être 'W', 'WIN', '1' (victoire) ou 'L', 'LOSS', '0' (défaite)."
   },
-
   "commands": {
+    "offense": {
+      "description": "Enregistre une bataille offensive",
+      "saved": "✅ Bataille enregistrée",
+      "execution_failed": "Erreur lors de l'enregistrement de la bataille"
+    },
     "list_title": "📚 Commandes disponibles :",
     "COMMAND_MAINTENANCE": "⚠️ Cette commande est actuellement en maintenance.",
     "permission_denied": "Vous n'avez pas la permission d'exécuter cette commande.",
@@ -22,15 +30,12 @@
       "updated": "La commande {command} est maintenant {status}."
     }
   },
-
   "ping": {
     "reply": "🏓 Pong !"
   },
-
   "help": {
     "message": "📚 Commandes disponibles :\n• /help\n• /ping"
   },
-
   "users": {
     "not_found": "Utilisateur avec l'ID {id} introuvable",
     "not_found_tag": "Utilisateur avec le tag {tag} introuvable",

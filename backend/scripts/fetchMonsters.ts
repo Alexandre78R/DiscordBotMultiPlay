@@ -48,6 +48,17 @@ interface Stats {
 
 const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
+// Fonction pour formater le nom du monstre
+function formatMonsterName(monster: Monster): string {
+  // Exception pour les Homunculus : ajouter le type entre parenthèses
+  if (monster.name.includes('Homunculus')) {
+    return `${monster.name} (${monster.element})`;
+  }
+  
+  // Pour les autres monstres, garder le nom normal
+  return monster.name;
+}
+
 async function fetchAllMonsters() {
   const allMonsters: Monster[] = [];
   let nextUrl: string | null = "https://swarfarm.com/api/v2/monsters/";
@@ -104,15 +115,12 @@ async function main() {
   if (!fs.existsSync(outDir)) {
     fs.mkdirSync(outDir, { recursive: true });
   }
-  
-//   // Sauvegarder les données complètes
-//   const outPath = path.join(outDir, "swarfarm_monsters.json");
-//   fs.writeFileSync(outPath, JSON.stringify(monsters, null, 2), "utf-8");
 
-  // Créer une version simplifiée
+  // Créer une version simplifiée avec nom formaté
   const simplifiedMonsters = monsters.map(m => ({
     id: m.id,
-    name: m.name,
+    name: formatMonsterName(m), // Nom formaté pour les Homunculus
+    original_name: m.name, // Nom original de l'API
     element: m.element,
     stars: m.base_stars,
     type: m.archetype,
@@ -133,6 +141,15 @@ async function main() {
 
   const simplifiedPath = path.join(outDir, "swarfarm_monsters_simple.json");
   fs.writeFileSync(simplifiedPath, JSON.stringify(simplifiedMonsters, null, 2), "utf-8");
+
+  // Vérifier les Homunculus
+  const homunculus = simplifiedMonsters.filter(m => m.original_name.includes('Homunculus'));
+  if (homunculus.length > 0) {
+    console.log(`\n🧪 ${homunculus.length} Homunculus trouvés:`);
+    homunculus.forEach(h => {
+      console.log(`  - ${h.name} (${h.element})`);
+    });
+  }
 
   // Calculer les statistiques
   const elementStats: Record<string, number> = {};
@@ -162,7 +179,6 @@ async function main() {
   console.log("\n" + "=".repeat(60));
   console.log("✅ Récupération terminée !");
   console.log(`📊 Total de monstres : ${monsters.length}`);
-//   console.log(`💾 Données complètes : ${outPath}`);
   console.log(`💾 Données simplifiées : ${simplifiedPath}`);
   console.log(`💾 Statistiques : ${statsPath}`);
   

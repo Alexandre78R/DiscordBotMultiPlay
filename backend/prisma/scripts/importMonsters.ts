@@ -7,6 +7,7 @@ const prisma = new PrismaClient();
 type RawMonster = {
   id: number;
   name: string;
+  original_name?: string;
   element: string;
   stars: number;
   type: string;
@@ -26,7 +27,7 @@ type RawMonster = {
 };
 
 // Mapping safe
-function mapMonster(m: RawMonster): Prisma.MonsterCreateManyInput {
+function mapMonster(m: RawMonster): Prisma.MonsterCreateInput {
   return {
     externalId: m.id,
     name: m.name ?? "",
@@ -35,7 +36,7 @@ function mapMonster(m: RawMonster): Prisma.MonsterCreateManyInput {
     type: m.type ?? "Unknown",
 
     awakened: m.awakened ?? false,
-    awakenBonus: m.awaken_bonus || null,
+    awakenBonus: m.awaken_bonus || "",
 
     baseHp: m.stats?.hp ?? 0,
     baseAttack: m.stats?.attack ?? 0,
@@ -50,8 +51,35 @@ function mapMonster(m: RawMonster): Prisma.MonsterCreateManyInput {
   };
 }
 
-async function main() {
-  console.log("🚀 Import / update monsters\n");
+async function clearDatabase() {
+  console.log("🗑️  Suppression de tous les monstres...");
+  
+  // Supprimer toutes les relations Teams d'abord (si nécessaire)
+  // await prisma.team.deleteMany({});
+  
+  // Supprimer tous les monstres
+  const deleted = await prisma.monster.deleteMany({});
+  console.log(`✅ ${deleted.count} monstres supprimés`);
+  
+  // Reset de l'auto-increment (spécifique à la base de données)
+  // Pour PostgreSQL
+  try {
+    await prisma.$executeRawUnsafe(`ALTER SEQUENCE "Monster_id_seq" RESTART WITH 1;`);
+    console.log("✅ Séquence ID réinitialisée");
+  } catch (error) {
+    // Pour SQLite (pas de séquence à reset)
+    // Pour MySQL
+    try {
+      await prisma.$executeRawUnsafe(`ALTER TABLE Monster AUTO_INCREMENT = 1;`);
+      console.log("✅ Auto-increment réinitialisé");
+    } catch (e) {
+      console.log("ℹ️  Reset d'ID non nécessaire pour cette base de données");
+    }
+  }
+}
+
+async function importMonsters() {
+  console.log("\n📥 Import des monstres...");
 
   const filePath = path.join(process.cwd(), "data", "swarfarm_monsters_simple.json");
   if (!fs.existsSync(filePath)) {
@@ -61,24 +89,105 @@ async function main() {
 
   const raw = fs.readFileSync(filePath, "utf-8");
   const monsters: RawMonster[] = JSON.parse(raw);
-  console.log(`📦 ${monsters.length} monsters loaded`);
+  console.log(`📦 ${monsters.length} monstres à importer`);
 
-  const BATCH = 500;
+  let imported = 0;
+  let errors = 0;
 
-  for (let i = 0; i < monsters.length; i += BATCH) {
-    const slice = monsters.slice(i, i + BATCH).map(mapMonster);
+  // Import un par un pour avoir un meilleur contrôle
+  for (let i = 0; i < monsters.length; i++) {
+    try {
+      const monsterData = mapMonster(monsters[i]);
+      await prisma.monster.create({
+        data: monsterData
+      });
+      imported++;
 
-    // ⚡ createMany avec skipDuplicates = ignore ceux déjà présents
-    await prisma.monster.createMany({
-      data: slice,
-      skipDuplicates: true,
-    });
-
-    console.log(`✅ Batch ${i / BATCH + 1} → ${Math.min(i + BATCH, monsters.length)}`);
+      // Afficher la progression tous les 100 monstres
+      if ((i + 1) % 100 === 0) {
+        console.log(`⏳ ${i + 1}/${monsters.length} monstres importés...`);
+      }
+    } catch (error: any) {
+      errors++;
+      if (errors <= 5) {
+        console.error(`❌ Erreur pour ${monsters[i].name}:`, error.message);
+      }
+    }
   }
 
+  console.log(`\n✅ Import terminé:`);
+  console.log(`  - Importés: ${imported}`);
+  console.log(`  - Erreurs: ${errors}`);
+  
+  return imported;
+}
+
+async function showStats() {
+  console.log("\n📊 Statistiques de la base:");
+  
   const total = await prisma.monster.count();
-  console.log(`\n🎉 Import terminé. Total en base: ${total}`);
+  console.log(`  Total: ${total} monstres`);
+
+  // Par élément
+  const byElement = await prisma.$queryRaw<Array<{ element: string; count: bigint }>>`
+    SELECT element, COUNT(*) as count
+    FROM Monster
+    GROUP BY element
+    ORDER BY count DESC
+  `;
+
+  console.log("\n  Par élément:");
+  byElement.forEach(item => {
+    console.log(`    ${item.element.padEnd(10)}: ${Number(item.count)}`);
+  });
+
+  // Par étoiles
+  const byStars = await prisma.$queryRaw<Array<{ stars: number; count: bigint }>>`
+    SELECT stars, COUNT(*) as count
+    FROM Monster
+    GROUP BY stars
+    ORDER BY stars DESC
+  `;
+
+  console.log("\n  Par étoiles:");
+  byStars.forEach(item => {
+    console.log(`    ${"★".repeat(item.stars)} (${item.stars}★): ${Number(item.count)}`);
+  });
+
+  // Quelques exemples
+  console.log("\n  Exemples:");
+  const samples = await prisma.monster.findMany({
+    take: 5,
+    orderBy: { id: 'asc' }
+  });
+
+  samples.forEach(m => {
+    console.log(`    - ID ${m.id}: ${m.name} (${m.element}) ★${m.stars}`);
+  });
+}
+
+async function main() {
+  console.log("🚀 Réinitialisation et import des monstres\n");
+  console.log("=".repeat(60));
+
+  try {
+    // Étape 1: Vider la base
+    await clearDatabase();
+
+    // Étape 2: Importer les monstres
+    const imported = await importMonsters();
+
+    // Étape 3: Afficher les stats
+    await showStats();
+
+    console.log("\n" + "=".repeat(60));
+    console.log("🎉 Terminé avec succès !");
+    console.log("=".repeat(60));
+
+  } catch (error) {
+    console.error("\n❌ Erreur fatale:", error);
+    throw error;
+  }
 }
 
 main()

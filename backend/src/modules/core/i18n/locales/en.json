@@ -10,10 +10,20 @@
     "command_name_required": "Command name is required.",
     "command_description_required": "Command description is required.",
     "command_roles_required": "At least one role must be specified.",
-    "command_roles_unique": "Roles must not be duplicated."
+    "command_roles_unique": "Roles must not be duplicated.",
+    "monster_forbidden": "Monster \"{name}\" is forbidden and cannot be used.",
+    "monster_not_found": "Monster \"{name}\" not found.",
+    "team_size_invalid": "Each team must contain exactly {count} monsters.",
+    "format_invalid": "Expected format: offense1 offense2 offense3 - defense1 defense2 defense3 - W/L",
+    "parsing_result_invalid": "Result must be 'W', 'WIN', '1' (win) or 'L', 'LOSS', '0' (loss)."
   },
 
   "commands": {
+    "offense": {
+      "description": "Save an offense battle",
+      "saved": "✅ Battle saved",
+      "execution_failed": "Error while saving the battle"
+    },
     "list_title": "📚 Available commands:",
     "COMMAND_MAINTENANCE": "⚠️ This command is currently under maintenance.",
     "permission_denied": "You do not have permission to execute this command.",
