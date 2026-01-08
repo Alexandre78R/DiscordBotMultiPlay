@@ -14,7 +14,7 @@ export class ListCommandsHandler implements CommandHandler {
 
   meta = {
     name: 'commands',
-    description: 'List all commands',
+    description: 'commands.list-commandes.description',
     isActive: true,
   };
 

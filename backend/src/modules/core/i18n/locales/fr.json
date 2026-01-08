@@ -29,6 +29,9 @@
     "ping": {
       "description": "Commande Ping"
     },
+    "list-commandes": {
+      "description": "Liste toutes les commandes"
+    },
     "list_title": "📚 Commandes disponibles :",
     "COMMAND_MAINTENANCE": "⚠️ Cette commande est actuellement en maintenance.",
     "permission_denied": "Vous n'avez pas la permission d'exécuter cette commande.",

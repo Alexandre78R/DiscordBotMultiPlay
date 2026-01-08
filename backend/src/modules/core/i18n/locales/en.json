@@ -31,6 +31,9 @@
     "ping": {
       "description": "Ping command"
     },
+    "list-commandes": {
+      "description": "List all commands"
+    },
     "list_title": "📚 Available commands:",
     "COMMAND_MAINTENANCE": "⚠️ This command is currently under maintenance.",
     "permission_denied": "You do not have permission to execute this command.",
