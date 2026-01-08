@@ -17,6 +17,7 @@ export default class OffenseHandler implements CommandHandler {
         name: 'offense',
         description: 'Save an offense battle',
         isActive: true,
+        roleLevels : ["member", "mod", "admin"]
     };
 
   async execute(dto: ExecuteCommandDto, t: TranslateFn): Promise<ExecuteCommandResponseDto> {
