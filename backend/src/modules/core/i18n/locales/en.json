@@ -34,6 +34,18 @@
     "list-commandes": {
       "description": "List all commands"
     },
+    "findteam": {
+      "description": "Finds the best teams for the given monsters",
+      "help_message": "📚 Usage: !findteam <off|def> - \"Monster1\" \"Monster2\" \"Monster3\"\n\nExamples:\n!findteam off - \"Lushen\" \"Homunculus Dark\" \"Bastet\"\n!findteam def - \"Feng Yan\" \"Feng Yan\" \"Orion\"",
+      "no_results": "❌ No teams found matching your criteria.",
+      "results_title": "🔍 Teams found for {side}",
+      "searched_monsters": "Searched monsters: {monsters}",
+      "offense": "Offense",
+      "defense": "Defense",
+      "matches": "Matches",
+      "winrate": "Winrate",
+      "top_players": "Top players"
+    },
     "list_title": "📚 Available commands:",
     "COMMAND_MAINTENANCE": "⚠️ This command is currently under maintenance.",
     "permission_denied": "You do not have permission to execute this command.",

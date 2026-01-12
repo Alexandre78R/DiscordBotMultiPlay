@@ -10,3 +10,7 @@ export class ExecuteCommandResponseDto {
 export interface ExecuteCommandPaginatedResponseDto<T> extends ExecuteCommandResponseDto {
   paginated: Paginated<T>;
 }
+
+export class ExecuteCommandDataResponseDto<T = any> extends ExecuteCommandResponseDto {
+  data?: T;
+}

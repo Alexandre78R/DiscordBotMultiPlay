@@ -9,6 +9,8 @@ import { UsersModule } from '../users/users.modules';
 import { BattlesModule } from '../battles/battles.module';
 import { OffenseParserMiddleware } from './middlewares/offense-parser.middleware';
 import { BattleValidatorMiddleware } from './middlewares/battle-validator.middleware';
+import { TeamsModule } from '../teams/teams.module';
+import { FindTeamParserMiddleware } from '../teams/middlewares/findteam-parser.middleware';
 
 const loadCommandHandlers: () => Type<CommandHandler>[] = (): Type<CommandHandler>[] => {
   const handlersDir: string = path.join(__dirname, 'handlers');
@@ -28,6 +30,7 @@ const COMMAND_HANDLERS: Type<CommandHandler>[] = loadCommandHandlers();
   imports: [
     UsersModule,
     BattlesModule,
+    TeamsModule,
   ],
   controllers: [CommandsController],
   providers: [
@@ -35,7 +38,8 @@ const COMMAND_HANDLERS: Type<CommandHandler>[] = loadCommandHandlers();
     ...COMMAND_HANDLERS,
     LoggerService,
     OffenseParserMiddleware,
-    BattleValidatorMiddleware
+    BattleValidatorMiddleware, 
+    FindTeamParserMiddleware,
   ],
   exports: [CommandsService, ...COMMAND_HANDLERS],
 })

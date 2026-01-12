@@ -5,7 +5,7 @@
   },
   "errors": {
     "unknown_command": "Commande inconnue.",
-    "execution_failed": "Erreur lors de l’exécution de la commande.",
+    "execution_failed": "Erreur lors de l'exécution de la commande.",
     "command_name_required": "Le nom de la commande est obligatoire.",
     "command_description_required": "La description de la commande est obligatoire.",
     "command_roles_required": "Il doit y avoir au moins un rôle autorisé.",
@@ -31,6 +31,18 @@
     },
     "list-commandes": {
       "description": "Liste toutes les commandes"
+    },
+    "findteam": {
+      "description": "Trouve les meilleures équipes pour les monstres donnés",
+      "help_message": "📚 Utilisation: !findteam <off|def> - \"Monstre1\" \"Monstre2\" \"Monstre3\"\n\nExemples:\n!findteam off - \"Lushen\" \"Homunculus Dark\" \"Bastet\"\n!findteam def - \"Feng Yan\" \"Feng Yan\" \"Orion\"",
+      "no_results": "❌ Aucune équipe trouvée correspondant à vos critères.",
+      "results_title": "🔍 Équipes trouvées pour {side}",
+      "searched_monsters": "Monstres recherchés : {monsters}",
+      "offense": "Offense",
+      "defense": "Défense",
+      "matches": "Matchs",
+      "winrate": "Taux de victoire",
+      "top_players": "Meilleurs joueurs"
     },
     "list_title": "📚 Commandes disponibles :",
     "COMMAND_MAINTENANCE": "⚠️ Cette commande est actuellement en maintenance.",
