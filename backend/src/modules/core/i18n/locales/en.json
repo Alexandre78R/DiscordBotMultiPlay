@@ -1,6 +1,7 @@
 {
   "common": {
     "error": "An error occurred",
+    "no_data": "No leaders",
     "success": "Success"
   },
 
@@ -46,6 +47,15 @@
       "winrate": "Winrate",
       "top_players": "Top players"
     },
+    "mystats": {
+      "description": "Display your battle statistics", 
+      "title": "{user} Stats",
+      "stats": "⚔️ {total} battles\n✅ {wins} wins\n🏆 {winrate}% winrate",
+      "top_leaders": "👹 **Top Leaders Wins :**",
+      "week": "This week",
+      "month": "This month",
+      "all": "Total"
+    },
     "list_title": "📚 Available commands:",
     "COMMAND_MAINTENANCE": "⚠️ This command is currently under maintenance.",
     "permission_denied": "You do not have permission to execute this command.",
@@ -68,6 +78,7 @@
     "not_found": "User with ID {id} not found",
     "not_found_tag": "User with tag {tag} not found",
     "listed": "{count} user(s) listed",
+    "no_stats": "No battles recorded",
     "creation_failed": "Failed to create user with Discord ID {discordId}"
   }
 }

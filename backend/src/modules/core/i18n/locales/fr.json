@@ -1,7 +1,8 @@
 {
   "common": {
     "error": "Une erreur est survenue",
-    "success": "Succès"
+    "success": "Succès",
+    "no_data": "Aucun leader"
   },
   "errors": {
     "unknown_command": "Commande inconnue.",
@@ -44,6 +45,15 @@
       "winrate": "Taux de victoire",
       "top_players": "Meilleurs joueurs"
     },
+    "mystats": {
+      "description": "Affiche tes statistiques de battles",
+      "title": "Stats {user}",
+      "stats": "⚔️ {total} battles\n✅ {wins} victoires\n🏆 {winrate}% winrate",
+      "top_leaders": "👹 **Top Leaders Victoires :**",
+      "week": "Cette semaine",
+      "month": "Ce mois", 
+      "all": "Total"
+    },
     "list_title": "📚 Commandes disponibles :",
     "COMMAND_MAINTENANCE": "⚠️ Cette commande est actuellement en maintenance.",
     "permission_denied": "Vous n'avez pas la permission d'exécuter cette commande.",
@@ -63,6 +73,7 @@
     "not_found": "Utilisateur avec l'ID {id} introuvable",
     "not_found_tag": "Utilisateur avec le tag {tag} introuvable",
     "listed": "{count} utilisateur(s) listé(s)",
+    "no_stats": "Aucune battle enregistrée",
     "creation_failed": "Impossible de créer l'utilisateur avec l'ID Discord {discordId}"
   }
 }
