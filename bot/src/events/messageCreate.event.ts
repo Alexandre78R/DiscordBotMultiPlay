@@ -2,13 +2,14 @@ import { Client, Message } from 'discord.js';
 import { usersAPI, commandsAPI } from '../services';
 import { AuthorInfo, ExecuteCommandPayload } from '../types/commands.type';
 import { replyUI } from '../utils/discordUI.util';
-import { sendPaginatedEmbed } from '../utils/pagination.util';
+import { sendPaginatedEmbedMessage } from '../utils/pagination.util';
 import { checkPermissions } from '../middlewares/permissions.middleware';
 import { checkCooldown } from '../middlewares/cooldown.middleware';
 import { BotLang } from '../config/bot-locales';
 import { tBot } from '../utils/tBot';
-import { paginatedCommands } from '../utils/paginatedCommands.util';
+import { getPaginatedHandler } from '../utils/paginatedCommands.util';
 import { checkCommandActive } from '../middlewares/checkCommandActive';
+import { sendPaginatedUI } from '../utils/sendPaginatedUI.util';
 
 export const registerMessageHandler = (client: Client): void => {
   const prefix: string = process.env.COMMAND_PREFIX ?? '!';
@@ -85,14 +86,18 @@ export const registerMessageHandler = (client: Client): void => {
     if (!checkCooldown(dto, message, Number(process.env.COOLDOWN_SECONDS), lang)) return;
 
     try {
-      const handler: typeof paginatedCommands[string] = paginatedCommands[name];
+      const handler = getPaginatedHandler(dto.name, dto, lang);
       if (handler) {
-        return sendPaginatedEmbed(
+        const res = await commandsAPI.executeCommand(dto);
+        return sendPaginatedUI(
           message,
-          async (page: number) => handler.fetchPage(page, args),
+          res,
+          handler.fetchPage,
           handler.renderLine,
-          tBot(lang, handler.titleKey),
-          lang
+          lang,
+          dto.name,
+          discordTag,
+          authorInfo.avatarUrl
         );
       }
 

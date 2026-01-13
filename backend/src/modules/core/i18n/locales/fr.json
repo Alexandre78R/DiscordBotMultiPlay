@@ -48,11 +48,12 @@
     "mystats": {
       "description": "Affiche tes statistiques de battles",
       "title": "Stats {user}",
-      "stats": "⚔️ {total} battles\n✅ {wins} victoires\n🏆 {winrate}% winrate",
+      "stats": "⚔️ {total} battles\n✅ {wins} victoires\n❌ {losses} défaites\n🏆 {winrate}% taux de victoire",
       "top_leaders": "👹 **Top Leaders Victoires :**",
       "week": "Cette semaine",
       "month": "Ce mois", 
-      "all": "Total"
+      "all": "Total",
+      "since": "Nombre de combats depuis le **{date}** : **{total}** - **{winrate}%** (Taux de victoire)"
     },
     "list_title": "📚 Commandes disponibles :",
     "COMMAND_MAINTENANCE": "⚠️ Cette commande est actuellement en maintenance.",
@@ -74,6 +75,7 @@
     "not_found_tag": "Utilisateur avec le tag {tag} introuvable",
     "listed": "{count} utilisateur(s) listé(s)",
     "no_stats": "Aucune battle enregistrée",
+    "not_found_discord": "Utilisateur avec l'ID Discord {discordId} introuvable",
     "creation_failed": "Impossible de créer l'utilisateur avec l'ID Discord {discordId}"
   }
 }

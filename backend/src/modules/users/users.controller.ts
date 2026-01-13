@@ -66,4 +66,27 @@ export class UsersController {
   ): Promise<PrismaUser> {
     return this.usersService.findOrCreateUser(discordId, discordTag);
   }
+
+
+  //Get req /users/:discordId/stats (id  discordId)
+  @Get(':discordId/stats')
+  @UseGuards(MemberGuard)
+  async getUserStats(@Param('discordId') discordId: string, @Query('lang') lang: Lang = 'en'): Promise<any> {
+    const user = await this.usersService.getUserByDiscordIdOrFail(discordId, lang);
+    return this.usersService.getUserStats(user.id);
+  }
+
+  // GET /users/:discordId/offenses/paginated?page=1&limit=9 (id  discordId)
+  @Get(':discordId/offenses/paginated')
+  @UseGuards(MemberGuard)
+  async getUserOffensesPaginated(
+    @Param('discordId') discordId: string,
+    @Query('page') page = '1',
+    @Query('limit') limit = '9',
+    @Query('lang') lang: Lang = 'en',
+  ): Promise<{ data: any[], meta: any }> {
+    const user = await this.usersService.getUserByDiscordIdOrFail(discordId, lang);
+    const userId = user.id;
+    return this.usersService.getUserOffensesPaginated(userId, parseInt(page), parseInt(limit));
+  }
 }

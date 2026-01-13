@@ -50,11 +50,12 @@
     "mystats": {
       "description": "Display your battle statistics", 
       "title": "{user} Stats",
-      "stats": "⚔️ {total} battles\n✅ {wins} wins\n🏆 {winrate}% winrate",
+      "stats": "⚔️ {total} battles\n✅ {wins} wins\n❌ {losses} losses\n🏆 {winrate}% winrate",
       "top_leaders": "👹 **Top Leaders Wins :**",
       "week": "This week",
       "month": "This month",
-      "all": "Total"
+      "all": "Total",
+      "since": "Number of battles since **{date}**: **{total}** - **{winrate}%** (Win rate)"
     },
     "list_title": "📚 Available commands:",
     "COMMAND_MAINTENANCE": "⚠️ This command is currently under maintenance.",
@@ -79,6 +80,7 @@
     "not_found_tag": "User with tag {tag} not found",
     "listed": "{count} user(s) listed",
     "no_stats": "No battles recorded",
+    "not_found_discord": "User with Discord ID {discordId} not found",
     "creation_failed": "Failed to create user with Discord ID {discordId}"
   }
 }

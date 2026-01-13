@@ -1,7 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { CommandHandler } from './command-handler.interface';
 import { ExecuteCommandDto } from '../dto/excute-command.dto';
-import { ExecuteCommandResponseDto } from '../dto/execute-command-response.dto';
+import {
+  ExecuteCommandPaginatedResponseDto
+} from '../../commands/dto/execute-command-response.dto';
 import { UsersService } from '../../users/users.service';
 
 @Injectable()
@@ -10,42 +12,60 @@ export default class MyStatsHandler implements CommandHandler {
     name: 'mystats',
     description: 'commands.mystats.description',
     isActive: true,
-    roleLevels: ['member'],
+    roleLevels: ['member', 'admin', 'mod'],
   };
 
-  constructor(private usersService: UsersService) {}
+  constructor(private readonly usersService: UsersService) {}
 
   async execute(
-    dto: ExecuteCommandDto, 
+    dto: ExecuteCommandDto,
     t: (key: string, vars?: Record<string, any>) => string
-  ): Promise<ExecuteCommandResponseDto> {
+  ): Promise<ExecuteCommandPaginatedResponseDto<any>> {
     console.log('Executing MyStatsHandler with DTO:', dto);
+    
     const user = await this.usersService.findOrCreateUser(dto.userId, dto.authorInfo.tag);
-    console.log("user", user)
-    const period = dto.args[0] || 'all';
-    const stats = await this.usersService.getUserStats(user.id, period);
+    
+    const page: number = 1;
+    const limit: number = 9;
+    
+    const paginated = await this.usersService.getUserOffensesPaginated(user.id, page, limit);
 
-    if (stats.totalBattles === 0) {
-      return { message: t('users.no_stats'), type: 'info' };
-    }
+    const stats = await this.usersService.getUserStats(user.id);
 
-    const topList = stats.topOffenseMonsters
-      .map((m, i) => `${i + 1}️⃣ **${m.name}** (${m.count})`)
-      .join('\n') || t('common.no_data');
+    const countTotal: number = stats.totalBattles;
+    const countWin: number = stats.offenseWins;
+    const countLose: number = countTotal - countWin;
+    const winrateTotal: number = Math.round(countWin * 100 / countTotal * 10) / 10;
 
-    const message = [
-      `📊 **${t('commands.mystats.title', { user: user.tag })}**`,
-      t('commands.mystats.stats', { 
-        total: stats.totalBattles, 
-        wins: stats.offenseWins, 
-        winrate: stats.winrate.toFixed(1) 
-      }),
-      '',
-      t('commands.mystats.top_leaders'),
-      topList,
-      `\n*${t(`commands.mystats.${period}`)}*`
-    ].join('\n');
+    const startDate: Date = new Date();
+    startDate.setMonth(startDate.getMonth() - 1);
+    const formattedDate: string = startDate.toLocaleDateString(dto.lang || 'fr-FR');
 
-    return { message, type: 'success' };
+    const message: string = `📊 **${t('commands.mystats.title', { user: user.tag })}**\n\n` +
+        t('commands.mystats.since', {
+        date: formattedDate,
+        total: countTotal,
+        winrate: winrateTotal
+        }) + 
+        `\n\n${t('commands.mystats.stats', {
+        total: countTotal,
+        wins: countWin,
+        winrate: winrateTotal,
+        losses: countLose 
+        })}` +
+        `\n\n${t('commands.mystats.top_leaders')}`;
+
+    const type: 'info' | 'success' = paginated.data.length === 0 ? 'info' : 'success';
+
+    console.log({
+      message,
+      type,
+      paginated, 
+    })
+    return {
+      message,
+      type,
+      paginated,
+    };
   }
 }
