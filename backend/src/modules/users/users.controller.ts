@@ -1,4 +1,3 @@
-// users.controller.ts
 import {
   Controller,
   Get,
@@ -17,10 +16,14 @@ import { PaginatedUsers } from './paginated-users.type';
 import { AdminGuard } from '../../common/auth/guards/admin.guard';
 import { ModGuard } from '../../common/auth/guards/mod.guard';
 import { MemberGuard } from '../../common/auth/guards/member.guard';
+import { UserStatsService } from './stats/user-stats.service';
 
 @Controller('users')
 export class UsersController {
-  constructor(private readonly usersService: UsersService) {}
+  constructor(
+    private readonly usersService: UsersService,
+    private readonly userStatsService: UserStatsService,
+  ) {}
 
   @Get()
   @UseGuards(AdminGuard)
@@ -73,7 +76,7 @@ export class UsersController {
   @UseGuards(MemberGuard)
   async getUserStats(@Param('discordId') discordId: string, @Query('lang') lang: Lang = 'en'): Promise<any> {
     const user = await this.usersService.getUserByDiscordIdOrFail(discordId, lang);
-    return this.usersService.getUserStats(user.id);
+    return this.userStatsService.getUserStats(user.id);
   }
 
   // GET /users/:discordId/offenses/paginated?page=1&limit=9&lang=fr  (id  discordId)
@@ -87,6 +90,6 @@ export class UsersController {
   ): Promise<{ data: any[], meta: any, renderLabels: { victories: string, defeats: string, combats: string } }> {
     const user = await this.usersService.getUserByDiscordIdOrFail(discordId, lang);
     const userId = user.id;
-    return this.usersService.getUserOffensesPaginated(userId, parseInt(page), parseInt(limit), lang);
+    return this.userStatsService.getUserOffensesPaginated(userId, parseInt(page), parseInt(limit), lang);
   }
 }
