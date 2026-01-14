@@ -51,9 +51,11 @@
       "stats": "⚔️ {total} battles\n✅ {wins} victoires\n❌ {losses} défaites\n🏆 {winrate}% taux de victoire",
       "top_leaders": "👹 **Top Leaders Victoires :**",
       "week": "Cette semaine",
-      "month": "Ce mois", 
+      "month": "Ce mois",
       "all": "Total",
-      "since": "Nombre de combats depuis le **{date}** : **{total}** - **{winrate}%** (Taux de victoire)"
+      "since": "Nombre de combats depuis le **{date}** : **{total}** - **{winrate}%** (Taux de victoire)",
+      "top_offenses": "Top 3 Meilleures Offensives",
+      "top_defenses": "Top 3 Pires Défenses"
     },
     "userstats": {
       "description": "Affiche les statistiques d'un autre utilisateur",
@@ -70,6 +72,16 @@
       "description": "Activer ou désactiver une commande",
       "invalid_args": "Vous devez fournir un nom de commande et un statut (true/false).",
       "updated": "La commande {command} est maintenant {status}."
+    },
+    "mycontrib": {
+      "description": "Affiche tes contributions en offense et defense",
+      "title": "Contributions de {user}",
+      "stats": "⚔️ {combats} combats\n✅ {victories} victoires\n❌ {defeats} défaites\n🏆 {winrate}% taux de victoire",
+      "since": "Nombre de combats depuis le **{date}** : **{combats}** - **{winrate}%** (Taux de victoire)",
+      "top_offenses": "Top 3 Meilleures Offensives",
+      "top_defenses": "Top 3 Pires Défenses",
+      "no_offenses": "Aucune offense enregistrée",
+      "no_defenses": "Aucune défense enregistrée"
     }
   },
   "ping": {

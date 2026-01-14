@@ -41,6 +41,9 @@ const COMMAND_HANDLERS: Type<CommandHandler>[] = loadCommandHandlers();
     BattleValidatorMiddleware, 
     FindTeamParserMiddleware,
   ],
-  exports: [CommandsService, ...COMMAND_HANDLERS],
+  exports: [
+    CommandsService,
+    ...COMMAND_HANDLERS,
+  ],
 })
 export class CommandsModule {}

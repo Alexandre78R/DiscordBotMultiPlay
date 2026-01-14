@@ -1,10 +1,9 @@
 {
   "common": {
     "error": "An error occurred",
-    "no_data": "No leaders",
-    "success": "Success"
+    "success": "Success",
+    "no_data": "No leaders"
   },
-
   "errors": {
     "unknown_command": "Unknown command.",
     "execution_failed": "Error while executing the command.",
@@ -18,7 +17,6 @@
     "format_invalid": "Expected format: offense1 offense2 offense3 - defense1 defense2 defense3 - W/L",
     "parsing_result_invalid": "Result must be 'W', 'WIN', '1' (win) or 'L', 'LOSS', '0' (loss)."
   },
-
   "commands": {
     "offense": {
       "description": "Use command !offense help for usage instructions",
@@ -55,7 +53,9 @@
       "week": "This week",
       "month": "This month",
       "all": "Total",
-      "since": "Number of battles since **{date}**: **{total}** - **{winrate}%** (Win rate)"
+      "since": "Number of battles since **{date}**: **{total}** - **{winrate}%** (Win rate)",
+      "top_offenses": "Top 3 Best Offenses",
+      "top_defenses": "Top 3 Worst Defenses"
     },
     "userstats": {
       "description": "Display another user's statistics",
@@ -72,17 +72,24 @@
       "description": "Activate or deactivate a command",
       "invalid_args": "You must provide a command name and status (true/false).",
       "updated": "Command {command} is now {status}."
+    },
+    "mycontrib": {
+      "description": "Display your contributions in offense and defense",
+      "title": "{user} Contributions",
+      "stats": "⚔️ {combats} battles\n✅ {victories} wins\n❌ {defeats} losses\n🏆 {winrate}% winrate",
+      "since": "Number of battles since **{date}**: **{combats}** - **{winrate}%** (Win rate)",
+      "top_offenses": "Top 3 Best Offenses",
+      "top_defenses": "Top 3 Worst Defenses",
+      "no_offenses": "No offenses recorded",
+      "no_defenses": "No defenses recorded"
     }
   },
-
   "ping": {
     "reply": "🏓 Pong!"
   },
-
   "help": {
     "message": "📚 Available commands:\n• /help\n• /ping"
   },
-
   "users": {
     "not_found": "User with ID {id} not found",
     "not_found_tag": "User with tag {tag} not found",

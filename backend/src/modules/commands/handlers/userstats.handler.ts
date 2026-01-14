@@ -3,6 +3,7 @@ import { UsersService } from "../../users/users.service";
 import { ExecuteCommandDto } from "../dto/excute-command.dto";
 import { ExecuteCommandPaginatedResponseDto } from "../dto/execute-command-response.dto";
 import { CommandHandler } from "./command-handler.interface";
+import { UserStatsService } from "../../users/stats/user-stats.service";
 
 @Injectable()
 export default class UserStatsHandler implements CommandHandler {
@@ -14,7 +15,10 @@ export default class UserStatsHandler implements CommandHandler {
     roleLevels: ['member', 'admin', 'mod'],
   };
 
-  constructor(private readonly usersService: UsersService) {}
+  constructor(
+    private readonly usersService: UsersService,
+    private readonly userStatsService: UserStatsService
+  ) {}
 
   async execute(
     dto: ExecuteCommandDto,
@@ -41,8 +45,8 @@ export default class UserStatsHandler implements CommandHandler {
     const page: number = 1;
     const limit: number = 9;
     
-    const paginated = await this.usersService.getUserOffensesPaginated(targetUser.id, page, limit);
-    const stats = await this.usersService.getUserStats(targetUser.id);
+    const paginated = await this.userStatsService.getUserOffensesPaginated(targetUser.id, page, limit);
+    const stats = await this.userStatsService.getUserStats(targetUser.id);
 
     if (paginated.data.length === 0) {
       return {
