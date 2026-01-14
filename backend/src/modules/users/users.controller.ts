@@ -76,7 +76,7 @@ export class UsersController {
     return this.usersService.getUserStats(user.id);
   }
 
-  // GET /users/:discordId/offenses/paginated?page=1&limit=9 (id  discordId)
+  // GET /users/:discordId/offenses/paginated?page=1&limit=9&lang=fr  (id  discordId)
   @Get(':discordId/offenses/paginated')
   @UseGuards(MemberGuard)
   async getUserOffensesPaginated(
@@ -84,9 +84,9 @@ export class UsersController {
     @Query('page') page = '1',
     @Query('limit') limit = '9',
     @Query('lang') lang: Lang = 'en',
-  ): Promise<{ data: any[], meta: any }> {
+  ): Promise<{ data: any[], meta: any, renderLabels: { victories: string, defeats: string, combats: string } }> {
     const user = await this.usersService.getUserByDiscordIdOrFail(discordId, lang);
     const userId = user.id;
-    return this.usersService.getUserOffensesPaginated(userId, parseInt(page), parseInt(limit));
+    return this.usersService.getUserOffensesPaginated(userId, parseInt(page), parseInt(limit), lang);
   }
 }

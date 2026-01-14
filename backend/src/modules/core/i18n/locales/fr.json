@@ -55,6 +55,14 @@
       "all": "Total",
       "since": "Nombre de combats depuis le **{date}** : **{total}** - **{winrate}%** (Taux de victoire)"
     },
+    "userstats": {
+      "description": "Affiche les statistiques d'un autre utilisateur",
+      "title": "Stats de {user}",
+      "no_username": "❌ Vous devez spécifier un username !\nExemple: !userstats alexandre78r"
+    },
+    "users": {
+      "no_stats_user": "Aucune statistique trouvée pour {user}"
+    },
     "list_title": "📚 Commandes disponibles :",
     "COMMAND_MAINTENANCE": "⚠️ Cette commande est actuellement en maintenance.",
     "permission_denied": "Vous n'avez pas la permission d'exécuter cette commande.",

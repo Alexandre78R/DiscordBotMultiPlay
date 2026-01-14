@@ -88,8 +88,7 @@ export const registerInteractionCreate = (client: Client) => {
         return sendPaginatedUI(
           interaction,
           res,
-          handler.fetchPage,
-          handler.renderLine,
+          handler,
           lang,
           dto.name,
           discordTag,

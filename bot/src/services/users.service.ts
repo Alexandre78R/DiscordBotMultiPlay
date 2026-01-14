@@ -28,15 +28,24 @@ export const usersAPI = {
     return axios.post(`${API_URL}/users/find-or-create`, { discordId, discordTag });
   },
 
+  getUserByTag: async (tag: string, lang: string = 'fr'): Promise<User> => {
+    const res = await axios.get<User>(`${API_URL}/users/tag/${tag}`, {
+      params: { lang }
+    });
+    return res.data;
+  },
+  
   getUserOffensesPaginated: async (
     discordId: string,
     page = 1,
-    limit = 9
+    limit = 9,
+    lang: string = 'en'
   ): Promise<Paginated<any>> => { 
-    const { data } = await axios.get(
+    const response = await axios.get(
       `${API_URL}/users/${discordId}/offenses/paginated`,
-      { params: { page, limit } }
+      { params: { page, limit, lang } }
     );
-    return data;
+    console.log("data res frontend getUserOffensesPaginated ", response.data);
+    return response.data;
   },
 };

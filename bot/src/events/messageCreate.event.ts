@@ -92,8 +92,7 @@ export const registerMessageHandler = (client: Client): void => {
         return sendPaginatedUI(
           message,
           res,
-          handler.fetchPage,
-          handler.renderLine,
+          handler,
           lang,
           dto.name,
           discordTag,

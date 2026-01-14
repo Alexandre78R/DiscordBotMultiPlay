@@ -146,7 +146,7 @@ export class UsersService {
     };
   }
 
-  async getUserOffensesPaginated(userId: number, page: number = 1, limit: number = 9) {
+  async getUserOffensesPaginated(userId: number, page: number = 1, limit: number = 9, lang: Lang = 'en'): Promise<{ data: any[], meta: any, renderLabels: { victories: string, defeats: string, combats: string } }> {
     const oneMonthAgo: Date = new Date();
     oneMonthAgo.setMonth(oneMonthAgo.getMonth() - 1);
     const where: object = { userId, createdAt: { gte: oneMonthAgo } };
@@ -210,7 +210,12 @@ export class UsersService {
         limit,
         total: totalUniqueOffenses,
         totalPages: Math.ceil(totalUniqueOffenses / limit)
-      }
+      }, 
+      renderLabels: {
+      victories: lang === 'fr' ? 'V' : 'W',
+      defeats: lang === 'fr' ? 'D' : 'L', 
+      combats: lang === 'fr' ? 'combats' : 'battles'
+    }
     };
   }
 

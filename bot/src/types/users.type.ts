@@ -1,11 +1,6 @@
 export interface User {
   id: string;
-  name: string;
-  email?: string;
-}
-
-export interface UserTest {
-  id: string;
+  discordId: string;
   tag: string;
-  name: string;
+  createdAt?: string;
 }

@@ -50,11 +50,18 @@ const buildButtons = (page: number, totalPages: number): ActionRowBuilder<Button
       .setDisabled(page >= totalPages),
   );
 
+// ✅ NOUVEAU TYPE pour contrôle total du rendu
+export type PaginatedHandler<T> = {
+  fetchPage: (page: number) => Promise<Paginated<T>>;
+  renderPage: (pageData: Paginated<T>, page: number) => string;
+  titleKey: string;
+  pageSize?: number;
+};
+
 export async function sendPaginatedUI<T>(
   ctx: ChatInputCommandInteraction | Message,
   res: { message: string; type: UIType },
-  fetchPage: (page: number) => Promise<Paginated<T>>,
-  renderLine: (item: T, index: number) => string,
+  handler: PaginatedHandler<T>, // ✅ Remplace fetchPage + renderLine
   lang: BotLang = 'fr',
   commandName?: string,
   authorTag?: string,
@@ -64,14 +71,15 @@ export async function sendPaginatedUI<T>(
   let currentPage = 1;
   const uiType = res.type;
   const apiMessage = res.message;
+  const { fetchPage } = handler;
 
   const firstPage: Paginated<T> = await fetchPage(1);
 
-  const buildEmbed: (pageData: Paginated<T>, page: number) => EmbedBuilder = (pageData: Paginated<T>, page: number): EmbedBuilder => {
-    const description: string = pageData.data.length > 0
-      ? pageData.data
-          .map((item, i) => `${(page - 1) * (pageData.meta.limit || 10) + i + 1}. ${renderLine(item, i)}`)
-          .join('\n')
+  const buildEmbed = async (page: number): Promise<EmbedBuilder> => {
+    const pageData = await fetchPage(page); // ✅ Fetch à chaque fois
+    
+    const description = pageData.data.length > 0
+      ? handler.renderPage(pageData, page) // ✅ Rendu COMPLET par la commande
       : botLocales[lang]?.EMPTY_LIST || '⚠️ Liste vide';
 
     const footerText: string = `Page ${page}/${pageData.meta.totalPages || 1} | Total: ${pageData.meta.total}${
@@ -80,7 +88,7 @@ export async function sendPaginatedUI<T>(
 
     return new EmbedBuilder()
       .setColor(COLORS[uiType])
-      .setTitle(getTitle(uiType, lang))
+      .setTitle(tBot(lang, handler.titleKey) || getTitle(uiType, lang))
       .setDescription(`${apiMessage}\n\n${description}`)
       .setFooter({ text: footerText, iconURL: authorAvatarUrl || undefined })
       .setTimestamp();
@@ -89,14 +97,14 @@ export async function sendPaginatedUI<T>(
   let msg: Message;
   if ('reply' in ctx && 'isChatInputCommand' in ctx) {
     await ctx.reply({
-      embeds: [buildEmbed(firstPage, 1)],
+      embeds: [await buildEmbed(1)],
       components: [buildButtons(1, firstPage.meta.totalPages || 1)],
       ephemeral: uiType === 'error',
     });
     msg = (await ctx.fetchReply()) as Message;
   } else {
     msg = await (ctx as Message).reply({
-      embeds: [buildEmbed(firstPage, 1)],
+      embeds: [await buildEmbed(1)],
       components: [buildButtons(1, firstPage.meta.totalPages || 1)],
     });
   }
@@ -115,16 +123,17 @@ export async function sendPaginatedUI<T>(
 
     await btn.deferUpdate();
 
-    if (btn.customId === 'prev') currentPage = Math.max(1, currentPage - 1);
-    if (btn.customId === 'next') {
-      currentPage = Math.min(firstPage.meta.totalPages || 1, currentPage + 1);
-    }
+    let newPage = currentPage;
+    if (btn.customId === 'prev') newPage = Math.max(1, currentPage - 1);
+    if (btn.customId === 'next') newPage = Math.min(await (await fetchPage(1)).meta.totalPages || 1, currentPage + 1);
+
+    currentPage = newPage; // ✅ Met à jour après calcul
 
     const pageData: Paginated<T> = await fetchPage(currentPage);
 
     await btn.editReply({
-      embeds: [buildEmbed(pageData, currentPage)],
-      components: [buildButtons(currentPage, pageData.meta.totalPages || 1)],
+      embeds: [await buildEmbed(currentPage)],
+      components: [buildButtons(currentPage, pageData.meta.totalPages || 1)], // ✅ Utilise pageData
     });
   });
 

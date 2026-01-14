@@ -57,6 +57,14 @@
       "all": "Total",
       "since": "Number of battles since **{date}**: **{total}** - **{winrate}%** (Win rate)"
     },
+    "userstats": {
+      "description": "Display another user's statistics",
+      "title": "{user} Stats",
+      "no_username": "❌ You must specify a username!\nExample: !userstats alexandre78r"
+    },
+    "users": {
+      "no_stats_user": "No statistics found for {user}"
+    },
     "list_title": "📚 Available commands:",
     "COMMAND_MAINTENANCE": "⚠️ This command is currently under maintenance.",
     "permission_denied": "You do not have permission to execute this command.",

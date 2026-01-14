@@ -1,11 +1,15 @@
-// paginatedCommands.util.ts
+// =====================================================
+// FICHIER COMPLET - COPIE-COLLER DIRECT
+// =====================================================
+
 import { usersAPI } from "../services";
 import { Paginated } from "../types/pagination.type";
 import { ExecuteCommandPayload } from "../types/commands.type";
+import { User } from "../types";
 
 export type PaginatedHandler<T> = {
   fetchPage: (page: number) => Promise<Paginated<T>>;
-  renderLine: (item: T, index: number) => string;
+  renderPage: (pageData: Paginated<T>, page: number) => string;
   titleKey: string;
   pageSize?: number;
 };
@@ -21,8 +25,14 @@ export const getPaginatedHandler = (
     case "list-users":
       return {
         fetchPage: async (page: number) => usersAPI.getUsersPaginated(page, 10),
-        renderLine: (user: any) =>
-          `ID: ${user.id} • Tag: ${user.tag ?? "No tag"} • Name: ${user.name}`,
+        renderPage: (pageData: Paginated<any>, page: number) =>
+          pageData.data.length > 0
+            ? pageData.data
+                .map((user: any, i: number) => 
+                  `${(page - 1) * 10 + i + 1}. ID: ${user.id} • Tag: ${user.tag ?? "No tag"} • Name: ${user.name}`
+                )
+                .join('\n')
+            : 'Aucune utilisateur trouvé',
         titleKey: "SUCCESS",
         pageSize: 10,
       };
@@ -30,22 +40,49 @@ export const getPaginatedHandler = (
     case "mystats":
       return {
         fetchPage: async (page: number) => {
-          console.log(`🔍 Fetching page ${page} with limit 5`);
-          const result = await usersAPI.getUserOffensesPaginated(dto.userId, page, 5);
-          console.log(`✅ Received:`, {
-            dataLength: result.data.length,
-            total: result.meta.total,
-            totalPages: result.meta.totalPages
-          });
+          const result: Paginated<any> = await usersAPI.getUserOffensesPaginated(dto.userId, page, 5);
           return result;
         },
-        renderLine: (offense: any, index: number) => {
-          const total = offense.wins + offense.losses;
-          const winrate = total > 0 ? ((offense.wins / total) * 100).toFixed(1) : "0.0";
-          return `**${offense.teamName}**: ${winrate}% (${offense.wins}V/${offense.losses}D - ${total} combats)`;
+        renderPage: (pageData: Paginated<any>, page: number) => {
+          const labels: { victories: string; defeats: string; combats: string } = (pageData as any).renderLabels || { victories: 'V', defeats: 'D', combats: 'combats' };
+          
+          return pageData.data.length > 0
+            ? pageData.data.map((offense: any, i: number) => {
+                const total = offense.wins + offense.losses;
+                const winrate = total > 0 ? ((offense.wins / total) * 100).toFixed(1) : "0.0";
+                const num = (page - 1) * 5 + i + 1;
+              return `**${i+1}.** ${offense.teamName} (${offense.wins}${labels.victories}/${offense.losses}${labels.defeats} ${winrate}% ${labels.combats})\n`;
+              }).join('\n')
+            : 'Aucune statistique trouvée';
         },
-        titleKey: "commands.mystats.title",
-        pageSize: 5, // ← Réduire à 5 pour forcer plusieurs pages
+        titleKey: "SUCCESS",
+        pageSize: 5,
+      };
+
+    case "userstats":
+      const targetUsername: string = args?.[0];
+      if (!targetUsername) return null;
+
+      return {
+        fetchPage: async (page: number) => {
+          const targetUser: User = await usersAPI.getUserByTag(targetUsername, lang);
+          if (!targetUser) throw new Error(`User ${targetUsername} not found`);
+          return usersAPI.getUserOffensesPaginated(targetUser.discordId, page, 5, lang);
+        },
+        renderPage: (pageData: Paginated<any>, page: number) => {
+          const labels: { victories: string; defeats: string; combats: string } = (pageData as any).renderLabels || { victories: 'W', defeats: 'L', combats: 'battles' };
+          
+          return pageData.data.length > 0
+            ? pageData.data.map((offense: any, i: number) => {
+                const total = offense.wins + offense.losses;
+                const winrate = total > 0 ? ((offense.wins / total) * 100).toFixed(1) : "0.0";
+                const num = (page - 1) * 5 + i + 1;
+              return `**${i+1}.** ${offense.teamName} (${offense.wins}${labels.victories}/${offense.losses}${labels.defeats} ${winrate}% ${labels.combats})\n`;
+              }).join('\n')
+            : `Aucune statistique pour ${targetUsername}`;
+        },
+        titleKey: "SUCCESS",
+        pageSize: 5,
       };
 
     default:
