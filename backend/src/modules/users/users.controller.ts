@@ -17,12 +17,14 @@ import { AdminGuard } from '../../common/auth/guards/admin.guard';
 import { ModGuard } from '../../common/auth/guards/mod.guard';
 import { MemberGuard } from '../../common/auth/guards/member.guard';
 import { UserStatsService } from './stats/user-stats.service';
+import { MyContribService } from './mycontrib/mycontrib.service';
 
 @Controller('users')
 export class UsersController {
   constructor(
     private readonly usersService: UsersService,
     private readonly userStatsService: UserStatsService,
+    private readonly myContribService: MyContribService,
   ) {}
 
   @Get()
@@ -92,4 +94,27 @@ export class UsersController {
     const userId = user.id;
     return this.userStatsService.getUserOffensesPaginated(userId, parseInt(page), parseInt(limit), lang);
   }
+
+  // GET /users/mycontrib/:discordTag?lang=en|fr
+  @Get('mycontrib/:discordTag')
+  @UseGuards(MemberGuard)
+  async getMyContrib(
+    @Param('discordTag') discordTag?: string,
+    @Query('lang') lang: Lang = 'en',
+  ) {
+    const targetId = discordTag ?? 'self';
+    return this.myContribService.getMyContrib(targetId, lang);
+  }
+
+  // GET /users/usercontrib/:discordTag?lang=en|fr (is for double duplicate of mycontrib but with discordId instead of tag, for backward compatibility)
+  @Get('usercontrib/:discordTag')
+  @UseGuards(MemberGuard)
+  async getUserContrib(
+    @Param('discordTag') discordTag: string,
+    @Query('lang') lang: Lang = 'en',
+  ) {
+    const user = await this.usersService.getUserByDiscordIdOrFail(discordTag, lang);
+    return this.myContribService.getMyContrib(user.discordId, lang);
+  }
+
 }

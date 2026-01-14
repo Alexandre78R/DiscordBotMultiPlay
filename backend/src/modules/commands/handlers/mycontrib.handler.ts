@@ -21,25 +21,21 @@ export default class MyContribHandler implements CommandHandler {
     t: (key: string, vars?: Record<string, any>) => string
   ): Promise<ExecuteCommandResponseDto> {
 
-    // 1️⃣ Get stats
     const stats: MyContribStatsDto = await this.myContribService.getMyContrib(dto.userId, dto.lang);
 
-    // 2️⃣ Build date/time
-    const startDate = new Date();
+    const startDate: Date = new Date();
     startDate.setMonth(startDate.getMonth() - 1);
-    const formattedDate = startDate.toLocaleDateString(dto.lang || 'fr-FR');
+    const formattedDate: string = startDate.toLocaleDateString(dto.lang || 'fr-FR');
 
-    // 3️⃣ Prepare overall stats
-    const winrate = Math.round((stats.stats.winrate || 0) * 10) / 10;
+    const winrate: number = Math.round((stats.stats.winrate || 0) * 10) / 10;
 
-    let message = `📊 **${t('commands.mycontrib.title', { user: stats.user.tag })}**\n\n` +
+    let message: string = `📊 **${t('commands.mycontrib.title', { user: stats.user.tag })}**\n\n` +
       t('commands.mycontrib.since', {
         date: formattedDate,
         total: stats.stats.combats,
         winrate
       }) + `\n\n`;
 
-    // --- Top Offences (meilleurs) ---
     message += `🔥 **${t('commands.mycontrib.top_offenses')}**\n`;
 
     const bestOffenses = [...stats.offenses]
@@ -58,7 +54,6 @@ export default class MyContribHandler implements CommandHandler {
       });
     }
 
-    // --- Top Pires Défenses (plus de défaites) ---
     message += `\n💀 **${t('commands.mycontrib.top_defenses')}**\n`;
 
     const worstDefenses = [...stats.offenses]

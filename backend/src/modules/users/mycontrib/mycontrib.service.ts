@@ -56,4 +56,16 @@ export class MyContribService {
       offenses: offensesDto,
     };
   }
+
+  async getContribByTagOrSelf(discordId: string, tag?: string, lang: Lang = 'en') {
+    let targetDiscordId = discordId;
+
+    if (tag) {
+      const user: PrismaUser | null = await this.prisma.user.findFirst({ where: { tag } });
+      if (!user) throw new NotFoundException(`User with tag ${tag} not found`);
+      targetDiscordId = user.discordId;
+    }
+    return this.getMyContrib(targetDiscordId, lang);
+  }
+  
 }

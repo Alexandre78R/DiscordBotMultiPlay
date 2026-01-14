@@ -53,4 +53,12 @@ export const commandOptionsMap: Record<string, RESTPostAPIApplicationCommandsJSO
       { name: 'Français', value: 'fr' },
     ]},
   ],
+
+    usercontrib: [
+    { name: 'tag', description: 'Discord Username', type: ApplicationCommandOptionType.String, required: false },
+    { name: 'lang', description: 'Language / Langue', type: ApplicationCommandOptionType.String, required: false, choices: [
+      { name: 'English', value: 'en' },
+      { name: 'Français', value: 'fr' },
+    ]},
+  ],
 };

@@ -37,12 +37,12 @@ DiscordBotMultiPlay/
 │  ├─ prisma.config.ts
 │  ├─ prisma/
 │  │  └─ scripts/
-│  │     └─ importMonsters.ts
+│  │     ├─ importMonsters.ts
 │  ├─ scripts/
 │  │  ├─ fetchMonsters.ts
 │  │  ├─ findDuplicates.ts
 │  │  └─ generateMonsters.ts
-│  └─ src/
+│  ├─ src/
 │     ├─ app.module.ts
 │     ├─ main.ts
 │     ├─ common/
@@ -59,7 +59,7 @@ DiscordBotMultiPlay/
 │     │     └─ prisma.service.ts
 │     ├─ config/
 │     │  └─ roles.config.ts
-│     └─ modules/
+│     ├─ modules/
 │        ├─ battles/
 │        │  ├─ battles.controller.ts
 │        │  ├─ battles.module.ts
@@ -81,12 +81,16 @@ DiscordBotMultiPlay/
 │        │  │  └─ command.entity.ts
 │        │  ├─ handlers/
 │        │  │  ├─ command-handler.interface.ts
+│        │  │  ├─ findteam.handler.ts
 │        │  │  ├─ help.handler.ts
 │        │  │  ├─ listCommands.handler.ts
 │        │  │  ├─ listUsers.handler.ts
 │        │  │  ├─ maintenance.handler.ts
+│        │  │  ├─ mycontrib.handler.ts
+│        │  │  ├─ mystats.handler.ts
 │        │  │  ├─ offense.handler.ts
-│        │  │  └─ ping.handler.ts
+│        │  │  ├─ ping.handler.ts
+│        │  │  └─ userstats.handler.ts
 │        │  └─ middlewares/
 │        │     ├─ battle-validator.middleware.ts
 │        │     └─ offense-parser.middleware.ts
@@ -99,15 +103,29 @@ DiscordBotMultiPlay/
 │        │  ├─ logs.controller.ts
 │        │  ├─ logs.module.ts
 │        │  └─ logs.service.ts
+│        ├─ teams/
+│        │  ├─ teams.controller.ts
+│        │  ├─ teams.module.ts
+│        │  ├─ teams.service.ts
+│        │  ├─ dto/
+│        │  │  └─ find-team.dto.ts
+│        │  └─ middlewares/
+│        │     └─ findteam-parser.middleware.ts
 │        └─ users/
 │           ├─ paginated-users.type.ts
 │           ├─ users.controller.ts
 │           ├─ users.modules.ts
 │           ├─ users.service.ts
-│           └─ dto/
-│              └─ user.dto.ts
+│           ├─ users.types.ts
+│           ├─ dto/
+│           │  ├─ mycontrib.dto.ts
+│           │  └─ user.dto.ts
+│           ├─ mycontrib/
+│           │  └─ mycontrib.service.ts
+│           └─ stats/
+│              └─ user-stats.service.ts
 ├─ bot/
-│  └─ src/
+│  ├─ src/
 │     ├─ index.ts
 │     ├─ config/
 │     │  ├─ bot-locales.ts
@@ -123,6 +141,7 @@ DiscordBotMultiPlay/
 │     │  ├─ cooldown.middleware.ts
 │     │  └─ permissions.middleware.ts
 │     ├─ services/
+│     │  ├─ commands.options.ts
 │     │  ├─ commands.service.ts
 │     │  ├─ index.ts
 │     │  ├─ registerSlashCommands.service.ts
@@ -135,6 +154,7 @@ DiscordBotMultiPlay/
 │     │  ├─ discord-command.type.ts
 │     │  ├─ index.ts
 │     │  ├─ messageCommand.type.ts
+│     │  ├─ offenses.type.ts
 │     │  ├─ pagination.type.ts
 │     │  ├─ roles.type.ts
 │     │  └─ users.type.ts
@@ -143,6 +163,7 @@ DiscordBotMultiPlay/
 │        ├─ discordUI.util.ts
 │        ├─ paginatedCommands.util.ts
 │        ├─ pagination.util.ts
+│        ├─ sendPaginatedUI.util.ts
 │        └─ tBot.ts
 
 # Fixed build backend update package install , update config TS etc... 
