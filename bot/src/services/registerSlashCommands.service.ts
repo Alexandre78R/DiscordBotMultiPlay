@@ -108,7 +108,7 @@ export const registerSlashCommands = async () => {
       };
     }
 
-        /*
+    /*
     ========================================
     MYSTATS
     ========================================
@@ -144,6 +144,30 @@ export const registerSlashCommands = async () => {
         options: [
           { name: 'tag', description: 'Discord Username', type: ApplicationCommandOptionType.String, required: false },
 
+          {
+            name: 'lang',
+            description: 'Language / Langue',
+            type: ApplicationCommandOptionType.String,
+            required: false,
+            choices: [
+              { name: 'English', value: 'en' },
+              { name: 'Français', value: 'fr' },
+            ],
+          },
+        ],
+      };
+    }
+
+        /*
+    ========================================
+    mycontrib
+    ========================================
+    */
+    if (cmd.name === 'mycontrib') {
+      return {
+        name: cmd.name,
+        description: cmd.description,
+        options: [
           {
             name: 'lang',
             description: 'Language / Langue',
