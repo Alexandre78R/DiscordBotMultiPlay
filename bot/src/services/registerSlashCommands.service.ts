@@ -108,6 +108,55 @@ export const registerSlashCommands = async () => {
       };
     }
 
+        /*
+    ========================================
+    MYSTATS
+    ========================================
+    */
+    if (cmd.name === 'mystats') {
+      return {
+        name: cmd.name,
+        description: cmd.description,
+        options: [
+          {
+            name: 'lang',
+            description: 'Language / Langue',
+            type: ApplicationCommandOptionType.String,
+            required: false,
+            choices: [
+              { name: 'English', value: 'en' },
+              { name: 'Français', value: 'fr' },
+            ],
+          },
+        ],
+      };
+    }
+
+        /*
+    ========================================
+    userstats
+    ========================================
+    */
+    if (cmd.name === 'userstats') {
+      return {
+        name: cmd.name,
+        description: cmd.description,
+        options: [
+          { name: 'tag', description: 'Discord Username', type: ApplicationCommandOptionType.String, required: false },
+
+          {
+            name: 'lang',
+            description: 'Language / Langue',
+            type: ApplicationCommandOptionType.String,
+            required: false,
+            choices: [
+              { name: 'English', value: 'en' },
+              { name: 'Français', value: 'fr' },
+            ],
+          },
+        ],
+      };
+    }
     /*
     ========================================
     DEFAULT Language option for other commands
